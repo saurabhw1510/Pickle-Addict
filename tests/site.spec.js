@@ -211,6 +211,17 @@ test("WhatsApp drafts preserve enquiry intent, special characters, and optional 
     "50% beginner & 50% intermediate.\nCan we join together? 🏓",
   );
   expect(message).not.toContain("*Phone:*");
+  await expect(page.getByLabel("Email address")).not.toHaveAttribute(
+    "required",
+    "",
+  );
+  await page.getByLabel("Email address").fill("");
+  await page.getByRole("button", { name: "Send Message" }).click();
+  const updatedDrafts = await page.evaluate(() => window.whatsappDrafts);
+  expect(updatedDrafts).toHaveLength(2);
+  const withoutEmail = new URL(updatedDrafts[1]).searchParams.get("text");
+  expect(withoutEmail).toContain("*Name:* Aditi & Rohan");
+  expect(withoutEmail).not.toContain("*Email:*");
   await expect(page.getByLabel("Your message")).toHaveValue(
     "Weekend coaching? 50% beginner & 50% intermediate.\nCan we join together? 🏓",
   );

@@ -1,4 +1,4 @@
-import { images, imageSources } from "../data/content";
+import { images } from "../data/content";
 import { coachingPrograms, progression } from "../data/flow";
 import {
   AnimatedImage,
@@ -20,9 +20,9 @@ export default function Coaching() {
         <Reveal>
           <AnimatedImage
             src={images.coaching}
-            srcSet={imageSources(images.coaching)}
+            srcSet="/images/tejas-640.webp 640w, /images/tejas-1280.webp 768w"
             sizes="(max-width: 767px) 100vw, 50vw"
-            alt="Player focused on returning a pickleball shot"
+            alt="Tejas on a pickleball court holding a paddle and an award"
           />
         </Reveal>
         <Reveal>

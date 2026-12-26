@@ -3,12 +3,12 @@ import { brand } from "./content";
 export function createWhatsAppEnquiry(formData) {
   const field = (name) => String(formData.get(name) || "").trim();
   const message = [
-    "Hi Pickle Addict! 👋",
+    "Hi Pickle Addict! ",
     "",
     `I'd like to enquire about *${field("subject")}*.`,
     "",
     `*Name:* ${field("name")}`,
-    `*Email:* ${field("email")}`,
+    ...(field("email") ? [`*Email:* ${field("email")}`] : []),
     ...(field("phone") ? [`*Phone:* ${field("phone")}`] : []),
     "",
     "*Message:*",

@@ -23,7 +23,7 @@ export default function Vault({ scope = "community" }) {
   const category = categories.includes(requested) ? requested : "All";
   const photos = gallery.filter(
     (photo) =>
-      (scope !== "events" || photo.event) &&
+      (scope !== "events" || (photo.event && !(photo.height > photo.width))) &&
       (category === "All" ||
         photo.category === category ||
         photo.collection === category),

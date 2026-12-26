@@ -1,15 +1,8 @@
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
-import { images, imageSources, navigation } from "../data/content";
+import { images, imageSources } from "../data/content";
 import { motionTiming } from "../data/motion";
-import {
-  AnimatedText,
-  AnimatedImage,
-  Button,
-  Reveal,
-  StaggerLink,
-} from "../components/UI";
+import { AnimatedText, AnimatedImage, Button, Reveal } from "../components/UI";
 import Stats from "../components/Stats";
 
 export default function Home() {
@@ -80,23 +73,6 @@ export default function Home() {
             <Button to="/events/nights" variant="text">
               Event Details
             </Button>
-          </div>
-        </Reveal>
-      </section>
-      <section className="wrap home-explore" aria-labelledby="explore-heading">
-        <Reveal>
-          <div className="home-section-label">
-            <h2 id="explore-heading">Find your way in.</h2>
-            <span>ON & OFF COURT</span>
-          </div>
-          <div className="home-section-links">
-            {navigation.map((item, index) => (
-              <StaggerLink key={item.to} to={item.to} index={index}>
-                <span className="link-index">0{index + 1}</span>
-                <span>{item.label}</span>
-                <ArrowUpRight aria-hidden="true" />
-              </StaggerLink>
-            ))}
           </div>
         </Reveal>
       </section>

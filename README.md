@@ -9,7 +9,7 @@ Responsive static React + Vite website with Tailwind CSS and Motion. Four main n
 
 Legacy `/atp`, `/stories`, and `/vault` links redirect to their nested destinations, preserving query parameters and hashes. Event Photos includes the event collection with filters for PickleAddict Nights, tournament photos, community, and behind-the-scenes moments; the full archive remains available under About.
 
-The mobile homepage focuses on the After Hours identity, community statistics, the next night, and four compact section links. Detailed introductions, feature grids, and repeated promotional content no longer extend the landing page. The homepage also uses a compact footer and CTA.
+The mobile homepage focuses on the After Hours identity, community statistics, and the next night. Detailed introductions, feature grids, and repeated promotional content no longer extend the landing page. The homepage also uses a compact footer and CTA.
 
 The site follows the Pickle Addict flow: community home, tournaments, ATP Service Points, coaching and Playmakers Academy, brands and partners, a filterable photo vault, founder journey, and stories. A shared Play / Compete / Train / Partner CTA appears on every page. Enquiry links preselect the appropriate contact subject; they do not create a booking or registration.
 
@@ -53,7 +53,7 @@ Shared animation timing lives in `src/data/motion.js`: short staggered text entr
 
 ## Event photography
 
-The supplied Drive collection is PickleAddict Night imagery, identified by the banners in the photographs. All 62 photos are available in Event Photos and the Vault; selected photos appear on Home, Events, Nights, About, and Coaching. ATP stays unpublished until identified ATP imagery is supplied. The supplied logo appears in the shared header and footer.
+The supplied Drive collection is PickleAddict Night imagery, identified by the banners in the photographs. All 62 supplied photos remain in the Vault. Event Photos shows only landscape photos, excluding the 17 portrait shots. Selected event photos appear on Home, Events, and Nights; Coaching uses the supplied Tejas portrait. ATP stays unpublished until identified ATP imagery is supplied. The supplied logo appears in the shared header and footer and is used to generate browser and Apple touch icons.
 
 The original Drive files are preserved remotely. To regenerate event WebPs, download originals in manifest order into a local directory named `00.jpeg` through `61.jpeg`, then run:
 

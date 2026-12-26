@@ -109,14 +109,13 @@ export default function Contact() {
                 />
               </label>
               <label htmlFor="email">
-                Email address <span>*</span>
+                Email address <span className="optional">(optional)</span>
                 <input
                   id="email"
                   name="email"
                   type="email"
                   autoComplete="email"
                   placeholder="alex@example.com"
-                  required
                   maxLength={254}
                 />
               </label>

@@ -55,7 +55,7 @@ test("event photos and community memories are reachable within their sections", 
     .getByRole("link", { name: "Explore Event Photos", exact: true })
     .click();
   await expect(page).toHaveURL("/events/photos");
-  await expect(page.locator("main figure")).toHaveCount(64);
+  await expect(page.locator("main figure")).toHaveCount(47);
   await page.goto("/about");
   await page.getByRole("link", { name: "Open the Vault", exact: true }).click();
   await expect(page).toHaveURL("/about/vault");
@@ -121,6 +121,16 @@ test("supplied branding and event photos load, with portrait photos preserved", 
     });
   }
   await page.goto("/events/photos?category=PickleAddict%20Nights");
+  await expect(page.locator("main figure")).toHaveCount(46);
+  await expect(page.locator("img.portrait-photo")).toHaveCount(0);
+  for (const photo of await page.locator("main figure img").all()) {
+    const dimensions = await photo.evaluate((image) => ({
+      width: image.width,
+      height: image.height,
+    }));
+    expect(dimensions.width).toBeGreaterThanOrEqual(dimensions.height);
+  }
+  await page.goto("/about/vault?category=PickleAddict%20Nights");
   const portrait = page.locator("img.portrait-photo").first();
   await portrait.scrollIntoViewIfNeeded();
   await expect(portrait).toHaveCSS("object-fit", "contain");
@@ -130,4 +140,48 @@ test("supplied branding and event photos load, with portrait photos preserved", 
       (image) => image.naturalHeight > image.naturalWidth,
     ),
   ).toBe(true);
+});
+
+test("home banner, simplified layout, Tejas photo, and favicon render correctly", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.locator(".hero-photo img")).toHaveAttribute(
+    "src",
+    "/images/events/pickleaddict-night-61-1280.webp",
+  );
+  await expect(
+    page.getByRole("heading", { name: "Find your way in." }),
+  ).toHaveCount(0);
+  await expect(page.locator(".next-event-photo img")).toHaveAttribute(
+    "src",
+    "/images/events/pickleaddict-night-08-1920.webp",
+  );
+  const favicon = await page.request.get("/favicon-32x32.png");
+  expect(favicon.ok()).toBe(true);
+  expect(favicon.headers()["content-type"]).toContain("image/png");
+  await expect(
+    page.locator('link[rel="icon"][type="image/png"]'),
+  ).toHaveAttribute("href", "/favicon-32x32.png");
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.screenshot({
+      path: `test-results/updated-home-${width}.png`,
+      fullPage: true,
+    });
+  }
+  await page.goto("/coaching");
+  const tejas = page.getByAltText(
+    "Tejas on a pickleball court holding a paddle and an award",
+  );
+  await tejas.scrollIntoViewIfNeeded();
+  await expect(tejas).toHaveJSProperty("complete", true);
+  expect(await tejas.evaluate((image) => image.naturalWidth)).toBeGreaterThan(
+    0,
+  );
+  await page.screenshot({
+    path: "test-results/tejas-coaching.png",
+    fullPage: true,
+  });
 });
