@@ -18,8 +18,8 @@ export default function About() {
       />
       <Reveal className="about-banner wrap">
         <AnimatedImage
-          src={images.group}
-          srcSet={imageSources(images.group)}
+          src={images.community}
+          srcSet={imageSources(images.community)}
           sizes="100vw"
           alt="The Pickle Addict community at an event"
         />

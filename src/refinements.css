@@ -461,3 +461,57 @@
     transform: none;
   }
 }
+
+/* Supplied brand artwork and event photography. */
+.logo > .brand-logo {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 53%;
+}
+.event-photo-grid {
+  margin-top: 32px;
+}
+.event-photo-grid img {
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+.event-photo-grid h3 {
+  font-size: 19px;
+  line-height: 1.4;
+}
+.photo-gallery-action {
+  margin-block: 30px 48px;
+}
+.night-memories .event-photo-grid img {
+  aspect-ratio: 1.5;
+}
+@media (max-width: 767px) {
+  .logo > .brand-logo {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+  }
+}
+.gallery-grid img.portrait-photo {
+  object-fit: contain;
+  background: var(--ink);
+}
+
+.whatsapp-draft-status {
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+}
+.whatsapp-draft-status p {
+  margin-bottom: 12px;
+}
+.whatsapp-draft-status a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-weight: 700;
+}

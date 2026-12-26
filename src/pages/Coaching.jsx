@@ -19,8 +19,8 @@ export default function Coaching() {
       <section className="wrap flow-columns coaching-intro">
         <Reveal>
           <AnimatedImage
-            src={images.hero}
-            srcSet={imageSources(images.hero)}
+            src={images.coaching}
+            srcSet={imageSources(images.coaching)}
             sizes="(max-width: 767px) 100vw, 50vw"
             alt="Player focused on returning a pickleball shot"
           />

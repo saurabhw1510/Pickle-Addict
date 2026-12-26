@@ -1,4 +1,4 @@
-import { images } from "./content";
+import { eventPhotos } from "./eventPhotos";
 
 export const pathways = [
   {
@@ -75,6 +75,7 @@ export const founderJourney = [
 ];
 export const galleryCategories = [
   "All",
+  "PickleAddict Nights",
   "Tournament photos",
   "ATP moments",
   "Community",
@@ -82,26 +83,30 @@ export const galleryCategories = [
   "Behind the scenes",
 ];
 export const gallery = [
+  ...eventPhotos,
   {
-    image: images.group,
-    category: "Tournament photos",
-    title: "A moment worth celebrating",
-    alt: "Pickle Addict event participants posing together with medals and paddles",
+    image: "/images/pickleaddict-night-group-photo-1280.webp",
+    category: "PickleAddict Nights",
+    collection: "PickleAddict Nights",
+    event: true,
+    title: "The whole night, together",
+    alt: "PickleAddict Night participants posing together with medals and paddles",
   },
   {
-    image: images.hero,
+    image: "/images/pickleball-player-action-1280.webp",
     category: "Tournament photos",
+    event: true,
     title: "Eyes on the next shot",
     alt: "A pickleball player preparing to return the ball",
   },
   {
-    image: images.community,
+    image: "/images/pickleball-medalists-group-photo-1280.webp",
     category: "Community",
     title: "The people behind the game",
     alt: "Players smiling together with their medals",
   },
   {
-    image: images.about,
+    image: "/images/pickleball-courtside-official-1280.webp",
     category: "Behind the scenes",
     title: "Keeping the game moving",
     alt: "A courtside coordinator holding a clipboard beside the net",

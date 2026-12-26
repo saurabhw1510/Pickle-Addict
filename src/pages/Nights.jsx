@@ -6,6 +6,8 @@ import {
   SectionHeading,
 } from "../components/UI";
 import { PageHero, EmptyState } from "../components/Flow";
+import PhotoGrid from "../components/PhotoGrid";
+import { eventHighlights } from "../data/eventPhotos";
 
 export default function Nights() {
   return (
@@ -40,6 +42,15 @@ export default function Nights() {
         <SectionHeading eyebrow="PAST MOMENTS">
           THE PEOPLE. THE NIGHTS.
         </SectionHeading>
+        <PhotoGrid photos={eventHighlights} />
+        <div className="photo-gallery-action">
+          <Button
+            to="/events/photos?category=PickleAddict%20Nights"
+            variant="text"
+          >
+            View All Night Photos
+          </Button>
+        </div>
         <Reveal className="flow-columns">
           <AnimatedImage
             src={images.community}

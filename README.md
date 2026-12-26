@@ -7,7 +7,7 @@ Responsive static React + Vite website with Tailwind CSS and Motion. Four main n
 - About: `/about`, `/about/stories`, `/about/vault`.
 - Home and enquiries: `/`, `/contact`.
 
-Legacy `/atp`, `/stories`, and `/vault` links redirect to their nested destinations, preserving query parameters and hashes. Event photos are scoped to event categories; the full archive remains available under About.
+Legacy `/atp`, `/stories`, and `/vault` links redirect to their nested destinations, preserving query parameters and hashes. Event Photos includes the event collection with filters for PickleAddict Nights, tournament photos, community, and behind-the-scenes moments; the full archive remains available under About.
 
 The mobile homepage focuses on the After Hours identity, community statistics, the next night, and four compact section links. Detailed introductions, feature grids, and repeated promotional content no longer extend the landing page. The homepage also uses a compact footer and CTA.
 
@@ -34,16 +34,31 @@ Deploy `dist/` to any static host. Configure an SPA fallback so `/about` and `/c
 ## Replace demo content
 
 - `src/data/content.js`: centralized image paths, contact details, features, values, statistics, and timeline.
-- `images/`: original photos. These existing local images are used as temporary site imagery; replace the configured imports to change them.
+- `images/`: existing source photos and the supplied `logo_main.PNG`.
+- `images/events/manifest.json`: the 62 supplied Drive photographs, source IDs, original filenames, captions, and categories.
+- `public/images/events/`: locally hosted WebP images at 640, 1280, and 1920px.
+- `src/data/eventPhotos.js`: selected highlights for Events and PickleAddict Nights.
 - `src/pages/`: page-specific editorial text.
 - `src/styles.css`: design tokens and responsive styling.
 
-Run `npm run images:optimize` after replacing source JPEGs to generate 640, 1280, and 1920px WebP copies in `public/images/`. The originals are preserved. Update the image mapping when filenames change. Responsive image sources let the browser choose the appropriate resolution.
+Run `npm run images:optimize` after replacing source JPEGs or PNGs to generate 640, 1280, and 1920px WebP copies in `public/images/`. The originals are preserved. Update the image mapping when filenames change. Responsive image sources let the browser choose the appropriate resolution.
 
-Fonts are bundled locally. Non-hero images lazy-load. The contact form uses native validation and displays a local success state without sending or storing data. Contact details remain placeholders; community statistics and partner names come from the supplied brief. Social entries are labeled placeholders until real destinations are available.
+Fonts are bundled locally. Non-hero images lazy-load. The contact form validates required fields and opens WhatsApp at +91 70219 82781 with a formatted enquiry (subject, name, email, optional phone, and message). Visitors review the draft and tap Send in WhatsApp. The site keeps form values available and provides a link to reopen the draft. Email and court location remain placeholders; community statistics and partner names come from the supplied brief. Social entries are labeled placeholders until real destinations are available.
 
 Shared animation timing lives in `src/data/motion.js`: short staggered text entrances, 18px section reveals, and page fades use one easing curve. `src/refinements.css` adds consistent image and link hover treatments. Reduced-motion mode disables nonessential movement and delays and uses static counters. Navigation includes keyboard focus states, an Escape-dismissable mobile menu with focus wrapping, and a skip link.
 
 ## Quality checks
 
 `npm test` runs browser checks using installed Google Chrome (or install it with `npx playwright install chrome`). Tests cover all routes at five viewport widths, image loading, overflow, mobile navigation, contact validation, reduced motion, and axe accessibility checks. `npm run format` formats the source.
+
+## Event photography
+
+The supplied Drive collection is PickleAddict Night imagery, identified by the banners in the photographs. All 62 photos are available in Event Photos and the Vault; selected photos appear on Home, Events, Nights, About, and Coaching. ATP stays unpublished until identified ATP imagery is supplied. The supplied logo appears in the shared header and footer.
+
+The original Drive files are preserved remotely. To regenerate event WebPs, download originals in manifest order into a local directory named `00.jpeg` through `61.jpeg`, then run:
+
+```sh
+npm run images:optimize -- --events-source /path/to/originals
+```
+
+The default optimization command regenerates local source photos and the logo without requiring event originals. WebP conversion removes embedded camera metadata; responsive sources and lazy loading limit download size.

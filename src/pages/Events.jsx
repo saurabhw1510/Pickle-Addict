@@ -1,5 +1,7 @@
 import { Button, Reveal, SectionHeading } from "../components/UI";
 import { EmptyState, PageHero } from "../components/Flow";
+import PhotoGrid from "../components/PhotoGrid";
+import { eventHighlights } from "../data/eventPhotos";
 
 export default function Events() {
   return (
@@ -69,15 +71,19 @@ export default function Events() {
           each tournament.
         </EmptyState>
       </section>
-      <section id="galleries" className="wrap flow-panel">
+      <section id="galleries" className="wrap section-space">
         <Reveal>
           <p className="eyebrow">BEYOND THE SCOREBOARD</p>
           <h2 className="display">RELIVE THE RALLY.</h2>
-          <p>Explore the photos already in our collection.</p>
-          <Button to="/events/photos?category=Tournament%20photos">
-            View Event Photos
-          </Button>
+          <p>
+            Under the lights at PickleAddict Nights. The rallies, the people,
+            and the celebrations.
+          </p>
         </Reveal>
+        <PhotoGrid photos={eventHighlights.slice(0, 4)} />
+        <div className="photo-gallery-action">
+          <Button to="/events/photos">View Event Photos</Button>
+        </div>
       </section>
     </>
   );

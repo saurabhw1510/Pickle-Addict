@@ -55,7 +55,7 @@ test("event photos and community memories are reachable within their sections", 
     .getByRole("link", { name: "Explore Event Photos", exact: true })
     .click();
   await expect(page).toHaveURL("/events/photos");
-  await expect(page.locator("main figure")).toHaveCount(2);
+  await expect(page.locator("main figure")).toHaveCount(64);
   await page.goto("/about");
   await page.getByRole("link", { name: "Open the Vault", exact: true }).click();
   await expect(page).toHaveURL("/about/vault");
@@ -92,3 +92,42 @@ for (const width of [360, 390]) {
     await expect(page).toHaveURL("/events/atp");
   });
 }
+
+test("supplied branding and event photos load, with portrait photos preserved", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/events/nights");
+  for (const logo of await page.locator(".brand-logo").all()) {
+    await expect(logo).toHaveJSProperty("complete", true);
+    expect(await logo.evaluate((image) => image.naturalWidth)).toBeGreaterThan(
+      0,
+    );
+  }
+  await expect(page.locator("main figure")).toHaveCount(6);
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const image of await page.locator("main img").all()) {
+      await image.scrollIntoViewIfNeeded();
+      await expect(image).toHaveJSProperty("complete", true);
+      expect(
+        await image.evaluate((element) => element.naturalWidth),
+      ).toBeGreaterThan(0);
+    }
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.screenshot({
+      path: `test-results/nights-${width}.png`,
+      fullPage: true,
+    });
+  }
+  await page.goto("/events/photos?category=PickleAddict%20Nights");
+  const portrait = page.locator("img.portrait-photo").first();
+  await portrait.scrollIntoViewIfNeeded();
+  await expect(portrait).toHaveCSS("object-fit", "contain");
+  await expect(portrait).toHaveJSProperty("complete", true);
+  expect(
+    await portrait.evaluate(
+      (image) => image.naturalHeight > image.naturalWidth,
+    ),
+  ).toBe(true);
+});

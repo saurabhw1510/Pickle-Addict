@@ -3,12 +3,18 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Menu, X } from "lucide-react";
 import { navigation } from "../data/content";
-import { Ball, Button } from "./UI";
+import { Button } from "./UI";
 
 export function Logo() {
   return (
     <Link to="/" className="logo" aria-label="Pickle Addict home">
-      <Ball />
+      <img
+        className="brand-logo"
+        src="/images/logo-main.webp"
+        width="48"
+        height="48"
+        alt=""
+      />
       <span>
         pickle addict
         <small>WHERE PLAY MEETS COMMUNITY</small>

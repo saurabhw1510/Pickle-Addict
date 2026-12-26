@@ -1,9 +1,10 @@
 const photo = (name) => `/images/${name}-1280.webp`;
 export const images = {
-  hero: photo("pickleball-player-action"),
+  hero: "/images/events/pickleaddict-night-03-1280.webp",
   about: photo("pickleball-courtside-official"),
-  community: photo("pickleball-medalists-group-photo"),
-  group: photo("pickleaddict-night-group-photo"),
+  community: "/images/events/pickleaddict-night-16-1280.webp",
+  group: "/images/events/pickleaddict-night-23-1280.webp",
+  coaching: "/images/events/pickleaddict-night-26-1280.webp",
 };
 export const imageSources = (image) =>
   [640, 1280, 1920]
@@ -15,7 +16,7 @@ export const brand = {
   name: "Pickle Addict",
   tagline: "Where Pickleball Meets Community",
   email: "hello@pickleball.example",
-  phone: "+1 (555) 010-2025",
+  phone: "+91 70219 82781",
   address: "24 Rally Lane, Court District",
   hours: "Every day · 6:00 AM – 10:00 PM",
 };

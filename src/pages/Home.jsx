@@ -64,10 +64,12 @@ export default function Home() {
             aria-label="Explore PickleAddict Nights"
           >
             <AnimatedImage
-              src={images.group}
-              srcSet={imageSources(images.group)}
+              src="/images/events/pickleaddict-night-08-1920.webp"
+              srcSet={imageSources(
+                "/images/events/pickleaddict-night-08-1280.webp",
+              )}
               sizes="(max-width: 767px) 35vw, 40vw"
-              alt="PickleAddict Nights players celebrating together"
+              alt="Players gathered courtside at a PickleAddict Night event"
               loading="lazy"
             />
           </Link>

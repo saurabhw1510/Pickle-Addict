@@ -42,9 +42,16 @@ for (const width of [360, 390, 768, 1440, 1920]) {
   });
 }
 
-test("desktop navigation, form validation, and local success", async ({
+test("desktop navigation, form validation, and WhatsApp enquiry", async ({
   page,
 }) => {
+  await page.addInitScript(() => {
+    window.whatsappDrafts = [];
+    window.open = (...args) => {
+      window.whatsappDrafts.push(args);
+      return null;
+    };
+  });
   await page.goto("/");
   await page
     .getByRole("navigation", { name: "Main navigation", exact: true })
@@ -64,16 +71,48 @@ test("desktop navigation, form validation, and local success", async ({
   await page.getByLabel("Email address").fill("invalid");
   await page.getByRole("button", { name: "Send Message" }).click();
   await expect(page.locator("#email")).toBeFocused();
+  expect(await page.evaluate(() => window.whatsappDrafts)).toEqual([]);
   await page.getByLabel("Email address").fill("alex@example.com");
+  await page.getByLabel("Phone", { exact: false }).fill("+91 98765 43210");
   await page.getByLabel("What’s on your mind?").selectOption("My first game");
   await page
     .getByLabel("Your message")
     .fill("I would love to try a beginner session.");
   await page.getByRole("button", { name: "Send Message" }).click();
-  await expect(page.getByRole("status")).toContainText("doesn’t send or store");
+  await expect(page.getByRole("status")).toContainText(
+    "Your WhatsApp draft is ready",
+  );
   await expect(page.getByRole("status")).toBeFocused();
-  await page.getByRole("button", { name: "Write Another Message" }).click();
-  await expect(page.getByLabel("Your name")).toHaveValue("");
+  const drafts = await page.evaluate(() => window.whatsappDrafts);
+  expect(drafts).toHaveLength(1);
+  expect(drafts[0].slice(1)).toEqual(["_blank", "noopener,noreferrer"]);
+  const draft = new URL(drafts[0][0]);
+  expect(draft.origin + draft.pathname).toBe("https://wa.me/917021982781");
+  expect(draft.searchParams.get("text")).toBe(
+    [
+      "Hi Pickle Addict! 👋",
+      "",
+      "I'd like to enquire about *My first game*.",
+      "",
+      "*Name:* Alex Test",
+      "*Email:* alex@example.com",
+      "*Phone:* +91 98765 43210",
+      "",
+      "*Message:*",
+      "I would love to try a beginner session.",
+      "",
+      "Please let me know the next steps. Thank you!",
+      "",
+      "_Enquiry from the Pickle Addict website_",
+    ].join("\n"),
+  );
+  await expect(
+    page.getByRole("link", { name: "Open WhatsApp again" }),
+  ).toHaveAttribute("href", drafts[0][0]);
+  await expect(page.getByLabel("Your name")).toHaveValue("Alex Test");
+  await expect(
+    page.getByRole("link", { name: "+91 70219 82781" }),
+  ).toHaveAttribute("href", "tel:+917021982781");
 });
 
 test("mobile menu keyboard and navigation", async ({ page }) => {
@@ -141,4 +180,38 @@ test("reduced motion and accessibility", async ({ page }) => {
     path: "test-results/home-mobile.png",
     fullPage: true,
   });
+});
+
+test("WhatsApp drafts preserve enquiry intent, special characters, and optional phone", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    window.whatsappDrafts = [];
+    window.open = (url) => {
+      window.whatsappDrafts.push(url);
+      return null;
+    };
+  });
+  await page.goto("/contact?interest=coaching");
+  await page.getByLabel("Your name").fill("  Aditi & Rohan  ");
+  await page.getByLabel("Email address").fill("aditi+pickle@example.com");
+  await page
+    .getByLabel("Your message")
+    .fill(
+      "Weekend coaching? 50% beginner & 50% intermediate.\nCan we join together? 🏓",
+    );
+  await page.getByRole("button", { name: "Send Message" }).click();
+  const drafts = await page.evaluate(() => window.whatsappDrafts);
+  expect(drafts).toHaveLength(1);
+  const message = new URL(drafts[0]).searchParams.get("text");
+  expect(message).toContain("*Book a coaching session*");
+  expect(message).toContain("*Name:* Aditi & Rohan");
+  expect(message).toContain("aditi+pickle@example.com");
+  expect(message).toContain(
+    "50% beginner & 50% intermediate.\nCan we join together? 🏓",
+  );
+  expect(message).not.toContain("*Phone:*");
+  await expect(page.getByLabel("Your message")).toHaveValue(
+    "Weekend coaching? 50% beginner & 50% intermediate.\nCan we join together? 🏓",
+  );
 });

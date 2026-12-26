@@ -14,13 +14,21 @@ test("coaching and partnership enquiries retain their intent", async ({
   }
 });
 
-test("vault categories filter photos and handle unpublished collections", async ({
+test("vault filters the complete event collection and preserves category selection", async ({
   page,
 }) => {
   await page.goto("/vault");
-  await expect(page.locator("main figure")).toHaveCount(4);
+  await expect(page.locator("main figure")).toHaveCount(66);
+  await page
+    .getByRole("button", { name: "PickleAddict Nights", exact: true })
+    .click();
+  await expect(page.locator("main figure")).toHaveCount(63);
+  await expect(page.locator("main figure img").first()).toHaveAttribute(
+    "src",
+    "/images/events/pickleaddict-night-01-1280.webp",
+  );
   await page.getByRole("button", { name: "Community", exact: true }).click();
-  await expect(page.locator("main figure")).toHaveCount(1);
+  await expect(page.locator("main figure")).toHaveCount(8);
   await page.reload();
   await expect(
     page.getByRole("button", { name: "Community", exact: true }),
@@ -30,7 +38,7 @@ test("vault categories filter photos and handle unpublished collections", async 
     page.getByRole("heading", { name: "ATP moments are coming soon." }),
   ).toBeVisible();
   await page.getByRole("button", { name: "All", exact: true }).click();
-  await expect(page.locator("main figure")).toHaveCount(4);
+  await expect(page.locator("main figure")).toHaveCount(66);
 });
 
 test("stories categories and mobile section navigation work", async ({

@@ -11,13 +11,22 @@ export default function Vault({ scope = "community" }) {
   const requested = params.get("category");
   const categories =
     scope === "events"
-      ? ["All", "Tournament photos", "ATP moments"]
+      ? [
+          "All",
+          "PickleAddict Nights",
+          "Tournament photos",
+          "ATP moments",
+          "Community",
+          "Behind the scenes",
+        ]
       : galleryCategories;
   const category = categories.includes(requested) ? requested : "All";
   const photos = gallery.filter(
     (photo) =>
-      (scope !== "events" || categories.includes(photo.category)) &&
-      (category === "All" || photo.category === category),
+      (scope !== "events" || photo.event) &&
+      (category === "All" ||
+        photo.category === category ||
+        photo.collection === category),
   );
   return (
     <>
@@ -64,7 +73,9 @@ export default function Vault({ scope = "community" }) {
                 transition={{
                   duration: reduced ? 0 : motionTiming.reveal,
                   ease: motionTiming.ease,
-                  delay: reduced ? 0 : index * motionTiming.stagger,
+                  delay: reduced
+                    ? 0
+                    : Math.min(index, 5) * motionTiming.stagger,
                 }}
               >
                 <figure>
@@ -78,8 +89,16 @@ export default function Vault({ scope = "community" }) {
                       src={photo.image}
                       srcSet={imageSources(photo.image)}
                       sizes="(max-width: 767px) 100vw, 50vw"
+                      decoding="async"
                       alt={photo.alt}
                       loading="lazy"
+                      width={photo.width || 1280}
+                      height={photo.height || 853}
+                      className={
+                        photo.height > photo.width
+                          ? "portrait-photo"
+                          : undefined
+                      }
                     />
                   </a>
                   <figcaption>
