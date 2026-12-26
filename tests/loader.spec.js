@@ -6,7 +6,7 @@ async function pauseClock(page) {
   await page.clock.pauseAt(new Date(Date.now() + 1000));
 }
 
-test("pickleball intro shows both players for three seconds, then unlocks the page", async ({
+test("pickleball intro shows both players for 1.5 seconds, then unlocks the page", async ({
   page,
 }) => {
   await pauseClock(page);
@@ -30,7 +30,7 @@ test("pickleball intro shows both players for three seconds, then unlocks the pa
     ),
   ).toBe(true);
   await page.screenshot({ path: "test-results/loader-mobile.png" });
-  await page.clock.runFor(2999);
+  await page.clock.runFor(1499);
   await expect(loader).toBeVisible();
   await page.clock.runFor(1);
   await page.clock.resume();

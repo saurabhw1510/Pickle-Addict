@@ -1,6 +1,7 @@
 import { partners } from "../data/flow";
-import { Button, Reveal, SectionHeading } from "../components/UI";
+import { Button, SectionHeading } from "../components/UI";
 import { PageHero } from "../components/Flow";
+import PartnerCarousel from "../components/PartnerCarousel";
 
 export default function Partners() {
   return (
@@ -14,13 +15,7 @@ export default function Partners() {
         <SectionHeading eyebrow="BRANDS & PARTNERS">
           BETTER, TOGETHER.
         </SectionHeading>
-        <div className="partner-grid">
-          {partners.map((partner, index) => (
-            <Reveal key={partner} delay={index * 0.05}>
-              <div className="partner-wordmark">{partner}</div>
-            </Reveal>
-          ))}
-        </div>
+        <PartnerCarousel partners={partners} />
       </section>
       <section className="mission">
         <div className="wrap">

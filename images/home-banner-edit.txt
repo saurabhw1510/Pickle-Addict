@@ -1,0 +1,7 @@
+Mode: built-in image_gen image editing, transparent background.
+Source: images/home.jpeg
+Edited asset: images/home-banner-cutout.png
+Website asset: public/images/home-banner-cutout-1280.webp (640 and 1920 size variants also generated).
+
+Prompt:
+Use case: background-extraction, identity-preserve. Edit target: the supplied portrait photograph of a smiling pickleball player wearing a green sleeveless shirt, holding a winner's medal and a black paddle. Produce a clean photorealistic transparent-background cutout of exactly this same person, retaining exactly the original face, facial features, expression, skin texture, hair, body, pose, arms, hands, shirt, shorts, medal and ribbon, paddle and its existing markings. Only remove the original dark fence/court background, including any patches between his arms and body. Retain natural fine hair edges and anti-aliased edges. Do not beautify, redraw, change identity, change clothes, add content, add text, add glows, add borders, add a scene, or add shadows. Keep the original vertical framing and entire visible subject; no extra limbs or inferred objects. Asset will be composited on a deep dark green (#111c16) website hero. Output must have a real transparent alpha background, not a checkerboard image or flat white background.

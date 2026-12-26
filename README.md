@@ -13,7 +13,7 @@ The mobile homepage focuses on the After Hours identity, community statistics, a
 
 The site follows the Pickle Addict flow: community home, tournaments, ATP Service Points, coaching and Playmakers Academy, brands and partners, a filterable photo vault, founder journey, and stories. A shared Play / Compete / Train / Partner CTA appears on every page. Enquiry links preselect the appropriate contact subject; they do not create a booking or registration.
 
-`src/data/flow.js` contains pathways, partner names, coaching programs, founder stages, gallery categories, and enquiry subjects. Event schedules, registration links, results, ATP details, founder biography, and stories await real content and display explicit empty states. Partner names use text until official logos are supplied. The two community statistics are supplied by the owner.
+`src/data/flow.js` contains pathways, partner names, coaching programs, founder stages, gallery categories, and enquiry subjects. Event schedules, registration links, results, ATP details, founder biography, and stories await real content and display explicit empty states. The Partners page uses the five supplied logo assets in a responsive carousel with autoplay, previous/next arrows, keyboard support, and a pause control. The two community statistics are supplied by the owner.
 
 ## Run
 
@@ -65,4 +65,8 @@ The default optimization command regenerates local source photos and the logo wi
 
 ## Page intro
 
-Initial page loads display a three-second animated pickleball rally between two players. The site renders underneath the overlay, then becomes interactive when it closes. Internal navigation does not replay the intro. Change `PAGE_LOADER_DURATION` in `src/components/PageLoader.jsx` to adjust the duration. The progress bar uses the same value. Reduced-motion users see a static scene.
+Initial page loads display a 1.5-second animated pickleball rally between two players. The site renders underneath the overlay, then becomes interactive when it closes. Internal navigation does not replay the intro. Change `PAGE_LOADER_DURATION` in `src/components/PageLoader.jsx` to adjust the duration. The progress bar uses the same value. Reduced-motion users see a static scene.
+
+## Partner logos
+
+Supplied logos: Zyrex (from `images/Z logo_All logos.pdf`), Traction (`images/logo.jpeg`), LITA7 (`images/lita.jpeg`), Playmakers Academy (`images/pick-makers.jpeg`), and Total Sports & Fitness (`images/totlal.jpeg`). Optimized files are in `public/images/partners/`. Regenerate them with `node scripts/optimize-partners.mjs` (requires Poppler's `pdftoppm`). The carousel pauses for hover, keyboard focus, hidden tabs, and reduced-motion settings.

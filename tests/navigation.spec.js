@@ -158,7 +158,7 @@ test("home banner, simplified layout, Tejas photo, and favicon render correctly"
   await page.locator(".page-loader").waitFor({ state: "detached" });
   await expect(page.locator(".hero-photo img")).toHaveAttribute(
     "src",
-    "/images/events/pickleaddict-night-61-1280.webp",
+    "/images/home-banner-cutout-1280.webp",
   );
   await expect(
     page.getByRole("heading", { name: "Find your way in." }),
@@ -175,9 +175,11 @@ test("home banner, simplified layout, Tejas photo, and favicon render correctly"
   ).toHaveAttribute("href", "/favicon-32x32.png");
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
-    await page.screenshot({
+    await expect(page.locator("header")).toHaveCount(1);
+    await expect(page.locator("main")).toHaveCount(1);
+    await page.locator(".hero").screenshot({
       path: `test-results/updated-home-${width}.png`,
-      fullPage: true,
+      animations: "disabled",
     });
   }
   await page.goto("/coaching");

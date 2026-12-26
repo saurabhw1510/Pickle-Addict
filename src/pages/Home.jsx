@@ -13,9 +13,9 @@ export default function Home() {
         <div className="hero-photo">
           <motion.img
             src={images.hero}
-            srcSet={imageSources(images.hero)}
-            sizes="100vw"
-            alt="Pickleball under the lights at a community night"
+            srcSet="/images/home-banner-cutout-640.webp 640w, /images/home-banner-cutout-1280.webp 864w"
+            sizes="(max-width: 767px) 75vw, 440px"
+            alt="Pickleball player smiling with a winner's medal and paddle"
             fetchPriority="high"
             initial={{ scale: reduced ? 1 : 1.04 }}
             animate={{ scale: 1 }}

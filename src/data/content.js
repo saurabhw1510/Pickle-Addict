@@ -1,6 +1,6 @@
 const photo = (name) => `/images/${name}-1280.webp`;
 export const images = {
-  hero: "/images/events/pickleaddict-night-61-1280.webp",
+  hero: "/images/home-banner-cutout-1280.webp",
   about: photo("pickleball-courtside-official"),
   community: "/images/events/pickleaddict-night-16-1280.webp",
   group: "/images/events/pickleaddict-night-23-1280.webp",

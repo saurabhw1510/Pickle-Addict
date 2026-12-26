@@ -29,11 +29,41 @@ export const bottomActions = [
   { label: "Partner", to: "/partners" },
 ];
 export const partners = [
-  "Zyrex",
-  "Traction Sports",
-  "Lita7",
-  "FastnUp",
-  "Pickleball Thane",
+  {
+    name: "Zyrex",
+    background: "#ffffff",
+    image: "/images/partners/zyrex.webp",
+    width: 600,
+    height: 128,
+  },
+  {
+    name: "Traction",
+    background: "#ffffff",
+    image: "/images/partners/traction.webp",
+    width: 600,
+    height: 71,
+  },
+  {
+    name: "LITA7",
+    background: "#000000",
+    image: "/images/partners/lita7.webp",
+    width: 600,
+    height: 157,
+  },
+  {
+    name: "Playmakers Academy",
+    background: "#f7f7f7",
+    image: "/images/partners/playmakers.webp",
+    width: 329,
+    height: 260,
+  },
+  {
+    name: "Total Sports & Fitness",
+    background: "#ef4224",
+    image: "/images/partners/total-sports.webp",
+    width: 245,
+    height: 85,
+  },
 ];
 export const coachingPrograms = [
   {

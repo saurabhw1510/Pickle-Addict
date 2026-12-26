@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import "./PageLoader.css";
 
 // Initial page-load duration. Internal navigation does not replay the intro.
-export const PAGE_LOADER_DURATION = 3000;
+export const PAGE_LOADER_DURATION = 800;
 
 function Player({ right = false }) {
   return (
