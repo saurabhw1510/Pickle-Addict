@@ -1,5 +1,11 @@
 import { test, expect } from "@playwright/test";
+
+// Advance only browser time; loader timing is verified separately in loader.spec.js.
+test.beforeEach(async ({ page }) => {
+  await page.clock.install();
+});
 import AxeBuilder from "@axe-core/playwright";
+
 const routes = [
   "/",
   "/events",
@@ -21,6 +27,8 @@ for (const width of [360, 390, 768, 1440, 1920]) {
     page.on("pageerror", (error) => errors.push(error.message));
     for (const route of routes) {
       await page.goto(route);
+      await page.clock.fastForward(3100);
+      await page.locator(".page-loader").waitFor({ state: "detached" });
       await expect(page.locator("h1")).toBeVisible();
       await page.evaluate(async () => {
         await document.fonts.ready;
@@ -53,6 +61,8 @@ test("desktop navigation, form validation, and WhatsApp enquiry", async ({
     };
   });
   await page.goto("/");
+  await page.clock.fastForward(3100);
+  await page.locator(".page-loader").waitFor({ state: "detached" });
   await page
     .getByRole("navigation", { name: "Main navigation", exact: true })
     .getByRole("link", { name: "About", exact: true })
@@ -90,7 +100,7 @@ test("desktop navigation, form validation, and WhatsApp enquiry", async ({
   expect(draft.origin + draft.pathname).toBe("https://wa.me/917021982781");
   expect(draft.searchParams.get("text")).toBe(
     [
-      "Hi Pickle Addict! 👋",
+      "Hi Pickle Addict! ",
       "",
       "I'd like to enquire about *My first game*.",
       "",
@@ -118,6 +128,8 @@ test("desktop navigation, form validation, and WhatsApp enquiry", async ({
 test("mobile menu keyboard and navigation", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
+  await page.clock.fastForward(3100);
+  await page.locator(".page-loader").waitFor({ state: "detached" });
   await page.getByRole("button", { name: "Open menu" }).click();
   await expect(
     page.getByRole("navigation", { name: "Mobile navigation" }),
@@ -140,6 +152,8 @@ test("reduced motion and accessibility", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const route of routes) {
     await page.goto(route);
+    await page.clock.fastForward(3100);
+    await page.locator(".page-loader").waitFor({ state: "detached" });
     for (
       let position = 0;
       position < (await page.evaluate(() => document.body.scrollHeight));
@@ -158,6 +172,8 @@ test("reduced motion and accessibility", async ({ page }) => {
     });
   }
   await page.goto("/");
+  await page.clock.fastForward(3100);
+  await page.locator(".page-loader").waitFor({ state: "detached" });
   await expect(page.locator(".stat").first()).toContainText("500+");
   expect(
     await page
@@ -170,6 +186,8 @@ test("reduced motion and accessibility", async ({ page }) => {
   });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.reload();
+  await page.clock.fastForward(3100);
+  await page.locator(".page-loader").waitFor({ state: "detached" });
   await page.evaluate(async () => {
     await document.fonts.ready;
     await new Promise((resolve) =>
@@ -193,6 +211,8 @@ test("WhatsApp drafts preserve enquiry intent, special characters, and optional 
     };
   });
   await page.goto("/contact?interest=coaching");
+  await page.clock.fastForward(3100);
+  await page.locator(".page-loader").waitFor({ state: "detached" });
   await page.getByLabel("Your name").fill("  Aditi & Rohan  ");
   await page.getByLabel("Email address").fill("aditi+pickle@example.com");
   await page

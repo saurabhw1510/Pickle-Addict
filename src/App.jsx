@@ -17,6 +17,7 @@ import { BottomCTA, SectionNavigation } from "./components/Flow";
 import Nights from "./pages/Nights";
 import { motionTiming } from "./data/motion";
 import ScrollProgress from "./components/ScrollProgress";
+import PageLoader from "./components/PageLoader";
 
 function LegacyRedirect({ to }) {
   const location = useLocation();
@@ -53,7 +54,7 @@ export default function App() {
     if (!location.hash) window.scrollTo({ top: 0, behavior: "instant" });
   }, [location.pathname, location.hash]);
   return (
-    <>
+    <PageLoader>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
@@ -165,6 +166,6 @@ export default function App() {
       </AnimatePresence>
       <BottomCTA />
       <Footer />
-    </>
+    </PageLoader>
   );
 }

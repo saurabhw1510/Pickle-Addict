@@ -9,6 +9,7 @@ test("coaching and partnership enquiries retain their intent", async ({
     ["/atp", "Ask About ATP", "ATP enquiry"],
   ]) {
     await page.goto(route);
+    await page.locator(".page-loader").waitFor({ state: "detached" });
     await page.getByRole("link", { name: label, exact: true }).click();
     await expect(page.locator("#subject")).toHaveValue(subject);
   }
@@ -18,6 +19,7 @@ test("vault filters the complete event collection and preserves category selecti
   page,
 }) => {
   await page.goto("/vault");
+  await page.locator(".page-loader").waitFor({ state: "detached" });
   await expect(page.locator("main figure")).toHaveCount(66);
   await page
     .getByRole("button", { name: "PickleAddict Nights", exact: true })
@@ -30,6 +32,7 @@ test("vault filters the complete event collection and preserves category selecti
   await page.getByRole("button", { name: "Community", exact: true }).click();
   await expect(page.locator("main figure")).toHaveCount(8);
   await page.reload();
+  await page.locator(".page-loader").waitFor({ state: "detached" });
   await expect(
     page.getByRole("button", { name: "Community", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
@@ -46,6 +49,7 @@ test("stories categories and mobile section navigation work", async ({
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/stories");
+  await page.locator(".page-loader").waitFor({ state: "detached" });
   await page
     .getByRole("button", { name: "Player stories", exact: true })
     .click();

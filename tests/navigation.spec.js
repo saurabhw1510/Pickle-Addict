@@ -4,6 +4,7 @@ test("four top-level sections with active parent and logo home link", async ({
   page,
 }) => {
   await page.goto("/events/atp");
+  await page.locator(".page-loader").waitFor({ state: "detached" });
   const navigation = page.getByRole("navigation", {
     name: "Main navigation",
     exact: true,
@@ -36,6 +37,7 @@ test("legacy links preserve filters and route to the right parent", async ({
     ["/vault?category=Community", "/about/vault?category=Community"],
   ]) {
     await page.goto(oldPath);
+    await page.locator(".page-loader").waitFor({ state: "detached" });
     await expect(page).toHaveURL(newPath);
   }
   await expect(
@@ -47,6 +49,7 @@ test("event photos and community memories are reachable within their sections", 
   page,
 }) => {
   await page.goto("/events");
+  await page.locator(".page-loader").waitFor({ state: "detached" });
   await page
     .getByRole("link", { name: "Explore the Nights", exact: true })
     .click();
@@ -57,6 +60,7 @@ test("event photos and community memories are reachable within their sections", 
   await expect(page).toHaveURL("/events/photos");
   await expect(page.locator("main figure")).toHaveCount(47);
   await page.goto("/about");
+  await page.locator(".page-loader").waitFor({ state: "detached" });
   await page.getByRole("link", { name: "Open the Vault", exact: true }).click();
   await expect(page).toHaveURL("/about/vault");
 });
@@ -66,6 +70,7 @@ for (const width of [360, 390]) {
     await page.setViewportSize({ width, height: 844 });
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
+    await page.locator(".page-loader").waitFor({ state: "detached" });
     await page.evaluate(() => document.fonts.ready);
     const height = await page.evaluate(
       () => document.documentElement.scrollHeight,
@@ -98,6 +103,7 @@ test("supplied branding and event photos load, with portrait photos preserved", 
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/events/nights");
+  await page.locator(".page-loader").waitFor({ state: "detached" });
   for (const logo of await page.locator(".brand-logo").all()) {
     await expect(logo).toHaveJSProperty("complete", true);
     expect(await logo.evaluate((image) => image.naturalWidth)).toBeGreaterThan(
@@ -121,6 +127,7 @@ test("supplied branding and event photos load, with portrait photos preserved", 
     });
   }
   await page.goto("/events/photos?category=PickleAddict%20Nights");
+  await page.locator(".page-loader").waitFor({ state: "detached" });
   await expect(page.locator("main figure")).toHaveCount(46);
   await expect(page.locator("img.portrait-photo")).toHaveCount(0);
   for (const photo of await page.locator("main figure img").all()) {
@@ -131,6 +138,7 @@ test("supplied branding and event photos load, with portrait photos preserved", 
     expect(dimensions.width).toBeGreaterThanOrEqual(dimensions.height);
   }
   await page.goto("/about/vault?category=PickleAddict%20Nights");
+  await page.locator(".page-loader").waitFor({ state: "detached" });
   const portrait = page.locator("img.portrait-photo").first();
   await portrait.scrollIntoViewIfNeeded();
   await expect(portrait).toHaveCSS("object-fit", "contain");
@@ -147,6 +155,7 @@ test("home banner, simplified layout, Tejas photo, and favicon render correctly"
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
+  await page.locator(".page-loader").waitFor({ state: "detached" });
   await expect(page.locator(".hero-photo img")).toHaveAttribute(
     "src",
     "/images/events/pickleaddict-night-61-1280.webp",
@@ -172,6 +181,7 @@ test("home banner, simplified layout, Tejas photo, and favicon render correctly"
     });
   }
   await page.goto("/coaching");
+  await page.locator(".page-loader").waitFor({ state: "detached" });
   const tejas = page.getByAltText(
     "Tejas on a pickleball court holding a paddle and an award",
   );

@@ -62,3 +62,7 @@ npm run images:optimize -- --events-source /path/to/originals
 ```
 
 The default optimization command regenerates local source photos and the logo without requiring event originals. WebP conversion removes embedded camera metadata; responsive sources and lazy loading limit download size.
+
+## Page intro
+
+Initial page loads display a three-second animated pickleball rally between two players. The site renders underneath the overlay, then becomes interactive when it closes. Internal navigation does not replay the intro. Change `PAGE_LOADER_DURATION` in `src/components/PageLoader.jsx` to adjust the duration. The progress bar uses the same value. Reduced-motion users see a static scene.
