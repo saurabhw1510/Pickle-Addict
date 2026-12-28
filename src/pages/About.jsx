@@ -1,4 +1,5 @@
-import { images, imageSources } from "../data/content";
+import { imageSources } from "../data/content";
+import { aboutBannerPhoto } from "../data/eventPhotos";
 import { founderJourney } from "../data/flow";
 import {
   AnimatedImage,
@@ -18,8 +19,8 @@ export default function About() {
       />
       <Reveal className="about-banner wrap">
         <AnimatedImage
-          src={images.community}
-          srcSet={imageSources(images.community)}
+          src={aboutBannerPhoto.image}
+          srcSet={imageSources(aboutBannerPhoto.image)}
           sizes="100vw"
           alt="The Pickle Addict community at an event"
         />

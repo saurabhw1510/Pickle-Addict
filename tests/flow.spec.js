@@ -20,17 +20,17 @@ test("vault filters the complete event collection and preserves category selecti
 }) => {
   await page.goto("/vault");
   await page.locator(".page-loader").waitFor({ state: "detached" });
-  await expect(page.locator("main figure")).toHaveCount(66);
+  await expect(page.locator("main figure")).toHaveCount(25);
   await page
     .getByRole("button", { name: "PickleAddict Nights", exact: true })
     .click();
-  await expect(page.locator("main figure")).toHaveCount(63);
+  await expect(page.locator("main figure")).toHaveCount(25);
   await expect(page.locator("main figure img").first()).toHaveAttribute(
     "src",
     "/images/events/pickleaddict-night-01-1280.webp",
   );
   await page.getByRole("button", { name: "Community", exact: true }).click();
-  await expect(page.locator("main figure")).toHaveCount(8);
+  await expect(page.locator("main figure")).toHaveCount(4);
   await page.reload();
   await page.locator(".page-loader").waitFor({ state: "detached" });
   await expect(
@@ -41,7 +41,7 @@ test("vault filters the complete event collection and preserves category selecti
     page.getByRole("heading", { name: "ATP moments are coming soon." }),
   ).toBeVisible();
   await page.getByRole("button", { name: "All", exact: true }).click();
-  await expect(page.locator("main figure")).toHaveCount(66);
+  await expect(page.locator("main figure")).toHaveCount(25);
 });
 
 test("stories categories and mobile section navigation work", async ({
@@ -63,8 +63,7 @@ test("stories categories and mobile section navigation work", async ({
     .click();
   await expect(page).toHaveURL("/events");
   await page
-    .getByRole("navigation", { name: "Event sections" })
-    .getByRole("link", { name: "Results & champions" })
+    .getByRole("link", { name: "View Event Photos", exact: true })
     .click();
-  await expect(page).toHaveURL("/events#results");
+  await expect(page).toHaveURL("/events/photos");
 });

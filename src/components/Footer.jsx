@@ -11,9 +11,14 @@ export default function Footer() {
       <footer className="footer compact-footer">
         <div className="compact-footer-row">
           <Logo />
-          <Link to="/contact">
-            Get in touch <ArrowUpRight size={16} aria-hidden="true" />
-          </Link>
+          <div className="compact-footer-actions">
+            <a href={brand.instagram} target="_blank" rel="noopener noreferrer">
+              Instagram <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+            <Link to="/contact">
+              Get in touch <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Pickle Addict.</span>
@@ -50,12 +55,9 @@ export default function Footer() {
         </div>
         <div>
           <span className="eyebrow">FOLLOW THE RALLY</span>
-          <span className="social-placeholder">
-            Instagram ↗ <small>Coming soon</small>
-          </span>
-          <span className="social-placeholder">
-            Facebook ↗ <small>Coming soon</small>
-          </span>
+          <a href={brand.instagram} target="_blank" rel="noopener noreferrer">
+            Instagram <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
         </div>
       </Reveal>
       <div className="footer-bottom">

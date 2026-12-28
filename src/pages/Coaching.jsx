@@ -1,11 +1,6 @@
-import { images } from "../data/content";
+import SimpleCarousel from "../components/SimpleCarousel";
 import { coachingPrograms, progression } from "../data/flow";
-import {
-  AnimatedImage,
-  Button,
-  Reveal,
-  SectionHeading,
-} from "../components/UI";
+import { Button, Reveal, SectionHeading } from "../components/UI";
 import { PageHero } from "../components/Flow";
 
 export default function Coaching() {
@@ -18,11 +13,37 @@ export default function Coaching() {
       />
       <section className="wrap flow-columns coaching-intro">
         <Reveal>
-          <AnimatedImage
-            src={images.coaching}
-            srcSet="/images/tejas-640.webp 640w, /images/tejas-1280.webp 768w"
-            sizes="(max-width: 767px) 100vw, 50vw"
-            alt="Tejas on a pickleball court holding a paddle and an award"
+          <SimpleCarousel
+            label="Coaching photos"
+            items={[
+              {
+                image: "/images/tejas-1280.webp",
+                srcSet:
+                  "/images/tejas-640.webp 640w, /images/tejas-1280.webp 768w",
+                alt: "Tejas on a pickleball court holding a paddle and an award",
+                caption: "Tejas, on court.",
+              },
+              {
+                image: "/images/coach-1200.webp",
+                srcSet:
+                  "/images/coach-640.webp 640w, /images/coach-1200.webp 1200w",
+                alt: "Coach on a pickleball court with a trophy and paddle",
+                caption: "A moment worth working for.",
+              },
+            ]}
+            renderItem={(photo) => (
+              <figure className="coaching-photo">
+                <img
+                  src={photo.image}
+                  srcSet={photo.srcSet}
+                  sizes="(max-width: 767px) 100vw, 50vw"
+                  alt={photo.alt}
+                  width="768"
+                  height="1024"
+                />
+                <figcaption>{photo.caption}</figcaption>
+              </figure>
+            )}
           />
         </Reveal>
         <Reveal>

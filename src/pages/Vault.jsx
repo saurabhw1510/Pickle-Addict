@@ -1,7 +1,8 @@
 import { useSearchParams } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { motionTiming } from "../data/motion";
-import { gallery, galleryCategories } from "../data/flow";
+import { galleryCategories } from "../data/flow";
+import { eventGallery, communityGallery } from "../data/eventPhotos";
 import { imageSources } from "../data/content";
 import { EmptyState, PageHero } from "../components/Flow";
 
@@ -11,22 +12,14 @@ export default function Vault({ scope = "community" }) {
   const requested = params.get("category");
   const categories =
     scope === "events"
-      ? [
-          "All",
-          "PickleAddict Nights",
-          "Tournament photos",
-          "ATP moments",
-          "Community",
-          "Behind the scenes",
-        ]
+      ? ["All", "PickleAddict Nights", "Tournament photos", "ATP moments"]
       : galleryCategories;
   const category = categories.includes(requested) ? requested : "All";
-  const photos = gallery.filter(
+  const photos = (scope === "events" ? eventGallery : communityGallery).filter(
     (photo) =>
-      (scope !== "events" || (photo.event && !(photo.height > photo.width))) &&
-      (category === "All" ||
-        photo.category === category ||
-        photo.collection === category),
+      category === "All" ||
+      photo.category === category ||
+      photo.collection === category,
   );
   return (
     <>

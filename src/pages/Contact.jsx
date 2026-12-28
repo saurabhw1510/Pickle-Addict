@@ -1,7 +1,7 @@
 import { useRef, useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import { interests } from "../data/flow";
-import { Mail, Phone, MapPin, Clock, ArrowUpRight } from "lucide-react";
+import { Mail, Phone, MapPin, ArrowUpRight } from "lucide-react";
 import { brand } from "../data/content";
 import { createWhatsAppEnquiry } from "../data/enquiries";
 import { AnimatedText, Ball, Button, Reveal } from "../components/UI";
@@ -27,8 +27,12 @@ export default function Contact() {
       value: brand.phone,
       href: `tel:${brand.phone.replace(/[^+\d]/g, "")}`,
     },
-    { icon: MapPin, label: "FIND OUR COURTS", value: brand.address },
-    { icon: Clock, label: "TIME TO PLAY", value: brand.hours },
+    {
+      icon: MapPin,
+      label: "FIND OUR COURTS",
+      value: brand.address,
+      href: brand.mapsUrl,
+    },
   ];
   return (
     <>
@@ -76,8 +80,8 @@ export default function Contact() {
             ))}
           </div>
           <span className="demo-note">
-            Email and court location will be updated soon. You can reach us by
-            phone or WhatsApp.
+            Visit our court location on Google Maps, or reach us by phone and
+            WhatsApp.
           </span>
         </Reveal>
         <Reveal className="form-panel">
@@ -200,25 +204,14 @@ export default function Contact() {
         </Reveal>
       </section>
       <section className="map-section wrap">
-        <div
-          className="map-placeholder"
-          role="img"
-          aria-label="Illustrated placeholder map for the fictional club location"
-        >
-          <div className="map-park park-one" />
-          <div className="map-park park-two" />
-          <div className="map-road road-one" />
-          <div className="map-road road-two" />
-          <div className="map-road road-three" />
-          <div className="map-pin">
-            <Ball />
-            <span>MEET YOU HERE.</span>
-          </div>
-          <span className="map-label">COURT DISTRICT</span>
-          <span className="map-disclaimer">
-            ILLUSTRATIVE MAP · DEMO LOCATION
-          </span>
-        </div>
+        <iframe
+          className="contact-map"
+          title="Proplay Sports Arena, Thane on Google Maps"
+          src={brand.mapEmbedUrl}
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          allowFullScreen
+        />
         <div className="map-caption">
           <div>
             <p className="eyebrow">YOUR NEW FAVORITE SPOT</p>
@@ -227,7 +220,9 @@ export default function Contact() {
           <p>
             {brand.address}
             <br />
-            {brand.hours}
+            <a href={brand.mapsUrl} target="_blank" rel="noopener noreferrer">
+              Open Google Maps ↗
+            </a>
           </p>
         </div>
       </section>

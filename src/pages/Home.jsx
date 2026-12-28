@@ -4,6 +4,7 @@ import { images, imageSources } from "../data/content";
 import { motionTiming } from "../data/motion";
 import { AnimatedText, AnimatedImage, Button, Reveal } from "../components/UI";
 import Stats from "../components/Stats";
+import { homeEventPhoto } from "../data/eventPhotos";
 
 export default function Home() {
   const reduced = useReducedMotion();
@@ -29,9 +30,9 @@ export default function Home() {
         <div className="hero-content wrap">
           <p className="eyebrow">
             <span />
-            PICKLEADDICT / AFTER HOURS
+            PICKLE ADDICT / PLAY. TRAIN. CONNECT.
           </p>
-          <AnimatedText lines={["AFTER HOURS.", "ON COURT."]} />
+          <AnimatedText lines={["FIND YOUR", "GAME."]} />
           <Reveal delay={0.14}>
             <p className="hero-description">
               Where pickleball meets community.
@@ -57,12 +58,10 @@ export default function Home() {
             aria-label="Explore PickleAddict Nights"
           >
             <AnimatedImage
-              src="/images/events/pickleaddict-night-08-1920.webp"
-              srcSet={imageSources(
-                "/images/events/pickleaddict-night-08-1280.webp",
-              )}
+              src={homeEventPhoto.image}
+              srcSet={imageSources(homeEventPhoto.image)}
               sizes="(max-width: 767px) 35vw, 40vw"
-              alt="Players gathered courtside at a PickleAddict Night event"
+              alt="Player practising a low pickleball return"
               loading="lazy"
             />
           </Link>

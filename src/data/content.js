@@ -17,7 +17,13 @@ export const brand = {
   tagline: "Where Pickleball Meets Community",
   email: "hello@pickleball.example",
   phone: "+91 70219 82781",
-  address: "24 Rally Lane, Court District",
+  address:
+    "Proplay Sports Arena, Tikuji Ni Wadi Road, Manpada, Thane, Maharashtra 400610",
+  venue: "Proplay Sports Arena | Thane",
+  mapsUrl: "https://maps.app.goo.gl/DgEfWAAdp2ZpbMg88",
+  mapEmbedUrl:
+    "https://www.google.com/maps?cid=8257039441221757478&output=embed",
+  instagram: "https://www.instagram.com/pickleaddict_/",
   hours: "Every day · 6:00 AM – 10:00 PM",
 };
 export const navigation = [

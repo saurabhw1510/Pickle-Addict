@@ -13,7 +13,7 @@ The mobile homepage focuses on the After Hours identity, community statistics, a
 
 The site follows the Pickle Addict flow: community home, tournaments, ATP Service Points, coaching and Playmakers Academy, brands and partners, a filterable photo vault, founder journey, and stories. A shared Play / Compete / Train / Partner CTA appears on every page. Enquiry links preselect the appropriate contact subject; they do not create a booking or registration.
 
-`src/data/flow.js` contains pathways, partner names, coaching programs, founder stages, gallery categories, and enquiry subjects. Event schedules, registration links, results, ATP details, founder biography, and stories await real content and display explicit empty states. The Partners page uses the five supplied logo assets in a responsive carousel with autoplay, previous/next arrows, keyboard support, and a pause control. The two community statistics are supplied by the owner.
+`src/data/flow.js` contains pathways, partner names, coaching programs, founder stages, gallery categories, and enquiry subjects. Event schedules, registration links, results, ATP details, founder biography, and stories await real content and display explicit empty states. The Partners page uses seven official/supplied logos in a continuously moving strip with a pause control and a static, scrollable layout for keyboard and reduced-motion users. The two community statistics are supplied by the owner.
 
 ## Run
 
@@ -65,8 +65,16 @@ The default optimization command regenerates local source photos and the logo wi
 
 ## Page intro
 
-Initial page loads display a 1.5-second animated pickleball rally between two players. The site renders underneath the overlay, then becomes interactive when it closes. Internal navigation does not replay the intro. Change `PAGE_LOADER_DURATION` in `src/components/PageLoader.jsx` to adjust the duration. The progress bar uses the same value. Reduced-motion users see a static scene.
+Initial page loads display a short animated pickleball rally between two players. The site renders underneath the overlay, then becomes interactive when it closes. Internal navigation does not replay the intro. Change `PAGE_LOADER_DURATION` in `src/components/PageLoader.jsx` to adjust the duration. The progress bar uses the same value. Reduced-motion users see a static scene.
 
 ## Partner logos
 
 Supplied logos: Zyrex (from `images/Z logo_All logos.pdf`), Traction (`images/logo.jpeg`), LITA7 (`images/lita.jpeg`), Playmakers Academy (`images/pick-makers.jpeg`), and Total Sports & Fitness (`images/totlal.jpeg`). Optimized files are in `public/images/partners/`. Regenerate them with `node scripts/optimize-partners.mjs` (requires Poppler's `pdftoppm`). The carousel pauses for hover, keyboard focus, hidden tabs, and reduced-motion settings.
+
+## December 28 content review
+
+Home uses “Find your game” and event photo 57. Events shows only its curated gallery; ATP content is unchanged. Coaching has four programme cards and a two-photo slider. The header/footer use a genuine transparent crop of the original emblem (`public/images/logo-mark.webp`). Community Stories includes clearly labelled draft testimonials and story copy awaiting validation. Contact links to the supplied Proplay Sports Arena Google Maps location, omits hours, and the footer links to the supplied Instagram account.
+
+`src/data/eventPhotos.js` assigns each event photo to exactly one page or gallery. Photos 03 and 06 are excluded. Featured images are reserved from both archive galleries; the event archive holds 21 landscape photos, while the community Vault holds a separate 25-image collection. Original files are retained.
+
+Regenerate new assets with `node scripts/prepare-review-assets.mjs`. Official Traction and Fast&Up source URLs are recorded in `images/partners/sources.json`. Partner names, links, and image dimensions live in `src/data/flow.js`. Draft story/testimonial wording lives in `src/data/testimonials.js`.

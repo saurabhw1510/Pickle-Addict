@@ -1,4 +1,4 @@
-import { images, imageSources } from "../data/content";
+import { imageSources } from "../data/content";
 import {
   AnimatedImage,
   Button,
@@ -7,7 +7,11 @@ import {
 } from "../components/UI";
 import { PageHero, EmptyState } from "../components/Flow";
 import PhotoGrid from "../components/PhotoGrid";
-import { eventHighlights } from "../data/eventPhotos";
+import {
+  nightsHighlights,
+  nightsBannerPhoto,
+  nightsCommunityPhoto,
+} from "../data/eventPhotos";
 
 export default function Nights() {
   return (
@@ -19,8 +23,8 @@ export default function Nights() {
       />
       <Reveal className="about-banner wrap">
         <AnimatedImage
-          src={images.group}
-          srcSet={imageSources(images.group)}
+          src={nightsBannerPhoto.image}
+          srcSet={imageSources(nightsBannerPhoto.image)}
           sizes="100vw"
           alt="Players celebrating at PickleAddict Night"
         />
@@ -42,7 +46,7 @@ export default function Nights() {
         <SectionHeading eyebrow="PAST MOMENTS">
           THE PEOPLE. THE NIGHTS.
         </SectionHeading>
-        <PhotoGrid photos={eventHighlights} />
+        <PhotoGrid photos={nightsHighlights} />
         <div className="photo-gallery-action">
           <Button
             to="/events/photos?category=PickleAddict%20Nights"
@@ -53,8 +57,8 @@ export default function Nights() {
         </div>
         <Reveal className="flow-columns">
           <AnimatedImage
-            src={images.community}
-            srcSet={imageSources(images.community)}
+            src={nightsCommunityPhoto.image}
+            srcSet={imageSources(nightsCommunityPhoto.image)}
             sizes="(max-width: 767px) 100vw, 50vw"
             alt="Players celebrating with medals at a community event"
             loading="lazy"

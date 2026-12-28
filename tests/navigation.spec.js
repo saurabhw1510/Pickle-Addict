@@ -24,7 +24,7 @@ test("four top-level sections with active parent and logo home link", async ({
     .click();
   await expect(page).toHaveURL("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(
-    "AFTER HOURS. ON COURT.",
+    "FIND YOUR GAME.",
   );
 });
 
@@ -51,14 +51,15 @@ test("event photos and community memories are reachable within their sections", 
   await page.goto("/events");
   await page.locator(".page-loader").waitFor({ state: "detached" });
   await page
-    .getByRole("link", { name: "Explore the Nights", exact: true })
+    .getByRole("navigation", { name: "Events navigation", exact: true })
+    .getByRole("link", { name: "PickleAddict Nights", exact: true })
     .click();
   await expect(page).toHaveURL("/events/nights");
   await page
     .getByRole("link", { name: "Explore Event Photos", exact: true })
     .click();
   await expect(page).toHaveURL("/events/photos");
-  await expect(page.locator("main figure")).toHaveCount(47);
+  await expect(page.locator("main figure")).toHaveCount(21);
   await page.goto("/about");
   await page.locator(".page-loader").waitFor({ state: "detached" });
   await page.getByRole("link", { name: "Open the Vault", exact: true }).click();
@@ -83,7 +84,7 @@ for (const width of [360, 390]) {
     const actionBox = await primaryAction.boundingBox();
     expect(actionBox.y + actionBox.height).toBeLessThan(844);
     await expect(
-      page.getByText("PICKLEADDICT / AFTER HOURS", { exact: true }),
+      page.getByText("PICKLE ADDICT / PLAY. TRAIN. CONNECT.", { exact: true }),
     ).toBeVisible();
     await page.getByRole("button", { name: "Open menu" }).click();
     const menu = page.getByRole("navigation", { name: "Mobile navigation" });
@@ -128,7 +129,7 @@ test("supplied branding and event photos load, with portrait photos preserved", 
   }
   await page.goto("/events/photos?category=PickleAddict%20Nights");
   await page.locator(".page-loader").waitFor({ state: "detached" });
-  await expect(page.locator("main figure")).toHaveCount(46);
+  await expect(page.locator("main figure")).toHaveCount(21);
   await expect(page.locator("img.portrait-photo")).toHaveCount(0);
   for (const photo of await page.locator("main figure img").all()) {
     const dimensions = await photo.evaluate((image) => ({
@@ -165,7 +166,7 @@ test("home banner, simplified layout, Tejas photo, and favicon render correctly"
   ).toHaveCount(0);
   await expect(page.locator(".next-event-photo img")).toHaveAttribute(
     "src",
-    "/images/events/pickleaddict-night-08-1920.webp",
+    "/images/events/pickleaddict-night-57-1280.webp",
   );
   const favicon = await page.request.get("/favicon-32x32.png");
   expect(favicon.ok()).toBe(true);

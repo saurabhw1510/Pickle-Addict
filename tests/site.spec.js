@@ -3,6 +3,12 @@ import { test, expect } from "@playwright/test";
 // Advance only browser time; loader timing is verified separately in loader.spec.js.
 test.beforeEach(async ({ page }) => {
   await page.clock.install();
+  await page.route("https://www.google.com/maps?cid=**", (route) =>
+    route.fulfill({
+      contentType: "text/html",
+      body: "<html><body>Map preview</body></html>",
+    }),
+  );
 });
 import AxeBuilder from "@axe-core/playwright";
 
@@ -23,6 +29,7 @@ const routes = [
 for (const width of [360, 390, 768, 1440, 1920]) {
   test(`all routes fit at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
     for (const route of routes) {

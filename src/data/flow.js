@@ -1,4 +1,4 @@
-import { eventPhotos } from "./eventPhotos";
+import { eventGallery, communityGallery } from "./eventPhotos";
 
 export const pathways = [
   {
@@ -30,18 +30,21 @@ export const bottomActions = [
 ];
 export const partners = [
   {
-    name: "Zyrex",
+    name: "Zyrex Sports",
+    label: "ZyrexSports.com",
     background: "#ffffff",
+    href: "https://zyrexsports.com/",
     image: "/images/partners/zyrex.webp",
     width: 600,
     height: 128,
   },
   {
     name: "Traction",
-    background: "#ffffff",
-    image: "/images/partners/traction.webp",
+    background: "#111c16",
+    href: "https://www.tractionrackets.com/",
+    image: "/images/partners/traction-official.webp",
     width: 600,
-    height: 71,
+    height: 70,
   },
   {
     name: "LITA7",
@@ -64,6 +67,21 @@ export const partners = [
     width: 245,
     height: 85,
   },
+  {
+    name: "Fast&Up",
+    background: "#ffffff",
+    href: "https://in.fastandup.com/",
+    image: "/images/partners/fast-and-up.webp",
+    width: 232,
+    height: 65,
+  },
+  {
+    name: "Pickleball Thane",
+    background: "#06162d",
+    image: "/images/partners/pickleball-thane.webp",
+    width: 270,
+    height: 195,
+  },
 ];
 export const coachingPrograms = [
   {
@@ -71,24 +89,16 @@ export const coachingPrograms = [
     text: "Focused practice on a specific part of your game. Upcoming clinic dates and formats will be announced here.",
   },
   {
-    title: "Pickle Addict coaching",
-    text: "Start with the fundamentals, then develop the skills to feel at home on court.",
+    title: "Pickle Addict coaching (one-on-one sessions)",
+    text: "Personal coaching built around your game, your goals, and the skills you want to develop.",
   },
   {
-    title: "Playmakers Academy",
-    text: "A dedicated space for learning and player development. Program details coming soon.",
-  },
-  {
-    title: "1:1 sessions",
-    text: "Focused coaching built around your game, your goals, and your next step.",
-  },
-  {
-    title: "Group sessions",
-    text: "Learn together, practise together, and put new skills into play.",
+    title: "Playmakers Academy (group sessions)",
+    text: "Learn together, practise together, and build your game through guided group sessions.",
   },
   {
     title: "Junior development",
-    text: "Help young players discover the sport and build a strong foundation.",
+    text: "Help young players discover pickleball and build a strong foundation.",
   },
 ];
 export const progression = [
@@ -112,36 +122,7 @@ export const galleryCategories = [
   "Coaching",
   "Behind the scenes",
 ];
-export const gallery = [
-  ...eventPhotos,
-  {
-    image: "/images/pickleaddict-night-group-photo-1280.webp",
-    category: "PickleAddict Nights",
-    collection: "PickleAddict Nights",
-    event: true,
-    title: "The whole night, together",
-    alt: "PickleAddict Night participants posing together with medals and paddles",
-  },
-  {
-    image: "/images/pickleball-player-action-1280.webp",
-    category: "Tournament photos",
-    event: true,
-    title: "Eyes on the next shot",
-    alt: "A pickleball player preparing to return the ball",
-  },
-  {
-    image: "/images/pickleball-medalists-group-photo-1280.webp",
-    category: "Community",
-    title: "The people behind the game",
-    alt: "Players smiling together with their medals",
-  },
-  {
-    image: "/images/pickleball-courtside-official-1280.webp",
-    category: "Behind the scenes",
-    title: "Keeping the game moving",
-    alt: "A courtside coordinator holding a clipboard beside the net",
-  },
-];
+export const gallery = [...eventGallery, ...communityGallery];
 export const storyCategories = [
   "Community stories",
   "Testimonials",

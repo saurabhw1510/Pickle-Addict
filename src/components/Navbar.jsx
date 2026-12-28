@@ -10,7 +10,7 @@ export function Logo() {
     <Link to="/" className="logo" aria-label="Pickle Addict home">
       <img
         className="brand-logo"
-        src="/images/logo-main.webp"
+        src="/images/logo-mark.webp"
         width="48"
         height="48"
         alt=""
