@@ -748,6 +748,12 @@ header .logo > span {
 .founder-profile .flow-columns {
   align-items: center;
 }
+@media (min-width: 768px) {
+  .about-banner img {
+    height: clamp(480px, 50vw, 700px);
+    object-position: center 25%;
+  }
+}
 .founder-photo {
   margin: 0;
 }

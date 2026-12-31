@@ -251,6 +251,10 @@ test("draft testimonials are labelled and contact uses the supplied map and Inst
 test("About focuses on four founder stages and Tejas", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await visit(page, "/about");
+  await expect(page.locator(".about-banner img")).toHaveAttribute(
+    "src",
+    "/images/about-main-1280.webp",
+  );
   await expect(
     page.getByRole("navigation", { name: "About navigation" }),
   ).toHaveCount(0);

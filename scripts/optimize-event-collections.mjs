@@ -10,6 +10,10 @@ const root = path.resolve("images");
 const output = path.resolve("public/images/collections");
 const manifestPath = path.resolve("src/data/eventCollections.json");
 const collections = ["pickleaddict-nights", "atp-events", "after-hours"];
+const nightsReplacements = {
+  "File – 2026-04-18T18_45_31 (4).jpeg": "eve-1.jpeg",
+  "im.jpeg": "about-1.jpeg",
+};
 const temp = await mkdtemp(path.join(os.tmpdir(), "pickleball-collections-"));
 const manifest = {};
 
@@ -24,7 +28,11 @@ try {
     let optimizedBytes = 0;
 
     for (const [index, file] of files.entries()) {
-      const original = path.join(root, collection, file);
+      const replacement =
+        collection === "pickleaddict-nights" ? nightsReplacements[file] : null;
+      const original = replacement
+        ? path.join(root, replacement)
+        : path.join(root, collection, file);
       let source = original;
       if (/\.heic$/i.test(file)) {
         await run("qlmanage", ["-t", "-s", "1920", "-o", temp, original]);
@@ -47,7 +55,7 @@ try {
         });
       }
       manifest[collection].push({
-        source: file,
+        source: replacement || file,
         width: versions[1].width,
         height: (
           await sharp(path.join(destination, `${slug}-1280.webp`)).metadata()

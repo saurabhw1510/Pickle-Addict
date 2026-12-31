@@ -1,5 +1,3 @@
-import { imageSources } from "../data/content";
-import { aboutBannerPhoto } from "../data/eventPhotos";
 import { founderJourney } from "../data/flow";
 import { AnimatedImage, Reveal, SectionHeading } from "../components/UI";
 import { PageHero } from "../components/Flow";
@@ -14,10 +12,10 @@ export default function About() {
       />
       <Reveal className="about-banner wrap">
         <AnimatedImage
-          src={aboutBannerPhoto.image}
-          srcSet={imageSources(aboutBannerPhoto.image)}
+          src="/images/about-main-1280.webp"
+          srcSet="/images/about-main-640.webp 640w, /images/about-main-1280.webp 1280w"
           sizes="100vw"
-          alt="The Pickle Addict community at an event"
+          alt="Pickle Addict players posing together with medals on court"
         />
       </Reveal>
       <section className="wrap section-space">

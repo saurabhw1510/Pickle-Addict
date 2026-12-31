@@ -9,9 +9,9 @@ const details = {
       "Two players rallying at a Pickle Addict Nights event",
       "Player preparing to return a shot at the net",
       "Player in green lining up a pickleball shot",
-      "Two players in a night match",
+      "Player stretching for a low return during Pickle Addict Nights",
       "Players rallying beside the Pickle Addict event banner",
-      "Two players greeting each other on court",
+      "Pickle Addict Nights players and coach posing with medals",
     ],
   },
   "atp-events": {
