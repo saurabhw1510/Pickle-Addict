@@ -150,6 +150,9 @@
 .event-collection-grid .is-portrait {
   grid-row: span 2;
 }
+.event-collection-grid[data-collection="atp-events"] figure:first-child {
+  grid-column: span 2;
+}
 .event-collection-grid[data-collection="pickleaddict-nights"]
   figure:last-child {
   grid-column: span 2;
@@ -701,6 +704,10 @@ header .logo > span {
   overflow: hidden;
   border-radius: 6px;
 }
+.coaching-intro > *,
+.founder-profile .flow-columns > * {
+  min-width: 0;
+}
 .coaching-intro .coaching-photo figcaption {
   position: absolute;
   right: 8px;
@@ -715,6 +722,37 @@ header .logo > span {
 }
 .coaching-intro .coaching-photo img {
   border-radius: 0;
+}
+.photo-carousel,
+.photo-carousel .swiper,
+.photo-carousel .swiper-slide {
+  width: 100%;
+}
+.photo-carousel {
+  overflow: hidden;
+}
+.photo-carousel-frame {
+  width: 100%;
+  height: 540px;
+  overflow: hidden;
+  background: #152019;
+}
+.photo-carousel-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.photo-carousel-frame.is-cutout img {
+  object-fit: contain;
+  object-position: center bottom;
+}
+.coaching-photo .photo-carousel-frame {
+  height: 430px;
+}
+.coaching-photo .photo-carousel-frame img {
+  height: 100%;
 }
 .coaching-hero h1 {
   max-width: 100%;
@@ -757,12 +795,12 @@ header .logo > span {
 .founder-photo {
   margin: 0;
 }
-.founder-photo img {
-  width: 100%;
-  height: clamp(360px, 42vw, 540px);
-  object-fit: cover;
-  object-position: center 48%;
+.founder-photo .photo-carousel {
+  overflow: hidden;
   border-radius: 6px;
+}
+.founder-photo .photo-carousel-frame {
+  height: clamp(360px, 42vw, 540px);
 }
 .founder-photo figcaption {
   margin-top: 12px;
@@ -847,7 +885,7 @@ header .logo > span {
   .coaching-programs .feature-card .button svg {
     width: 13px;
   }
-  .founder-photo img {
+  .founder-photo .photo-carousel-frame {
     height: 420px;
   }
   .compact-footer-row {

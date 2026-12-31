@@ -1,6 +1,7 @@
 import { founderJourney } from "../data/flow";
 import { AnimatedImage, Reveal, SectionHeading } from "../components/UI";
 import { PageHero } from "../components/Flow";
+import PhotoCarousel from "../components/PhotoCarousel";
 
 export default function About() {
   return (
@@ -45,16 +46,37 @@ export default function About() {
           </Reveal>
           <Reveal>
             <figure className="founder-photo">
-              <img
-                src="/images/coach-1200.webp"
-                srcSet="/images/coach-640.webp 640w, /images/coach-1200.webp 1200w"
-                sizes="(max-width: 767px) 100vw, 50vw"
-                alt="Tejas holding a trophy and pickleball paddle at an event"
-                loading="lazy"
-                width="1200"
-                height="1600"
+              <PhotoCarousel
+                label="Tejas photos"
+                photos={[
+                  {
+                    src: "/images/tejas-1280.webp",
+                    srcSet:
+                      "/images/tejas-640.webp 640w, /images/tejas-1280.webp 768w",
+                    alt: "Coach Tejas on a pickleball court holding a paddle and an award",
+                    width: 768,
+                    height: 1024,
+                  },
+                  {
+                    src: "/images/home-banner-cutout-1280.webp",
+                    srcSet:
+                      "/images/home-banner-cutout-640.webp 640w, /images/home-banner-cutout-1280.webp 864w",
+                    alt: "Tejas with a winner's medal and pickleball paddle",
+                    className: "is-cutout",
+                    width: 864,
+                    height: 1820,
+                  },
+                  {
+                    src: "/images/tejas-main-1280.webp",
+                    srcSet:
+                      "/images/tejas-main-640.webp 640w, /images/tejas-main-1280.webp 1280w",
+                    alt: "Tejas coaching players beside the pickleball court",
+                    width: 1280,
+                    height: 853,
+                  },
+                ]}
               />
-              <figcaption>Tejas at a Pickle Addict event.</figcaption>
+              <figcaption>Tejas on and around the court.</figcaption>
             </figure>
           </Reveal>
         </div>

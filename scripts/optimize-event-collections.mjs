@@ -14,6 +14,9 @@ const nightsReplacements = {
   "File – 2026-04-18T18_45_31 (4).jpeg": "eve-1.jpeg",
   "im.jpeg": "about-1.jpeg",
 };
+const atpReplacements = {
+  "MNP03457.jpeg": "takla.jpeg",
+};
 const temp = await mkdtemp(path.join(os.tmpdir(), "pickleball-collections-"));
 const manifest = {};
 
@@ -29,7 +32,11 @@ try {
 
     for (const [index, file] of files.entries()) {
       const replacement =
-        collection === "pickleaddict-nights" ? nightsReplacements[file] : null;
+        collection === "pickleaddict-nights"
+          ? nightsReplacements[file]
+          : collection === "atp-events"
+            ? atpReplacements[file]
+            : null;
       const original = replacement
         ? path.join(root, replacement)
         : path.join(root, collection, file);

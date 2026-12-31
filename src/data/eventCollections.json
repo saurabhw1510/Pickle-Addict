@@ -107,12 +107,12 @@
       "srcSet": "/images/collections/atp-events/atp-events-07-640.webp 640w, /images/collections/atp-events/atp-events-07-1280.webp 1280w, /images/collections/atp-events/atp-events-07-1920.webp 1920w"
     },
     {
-      "source": "MNP03457.jpeg",
-      "width": 1280,
-      "height": 853,
+      "source": "takla.jpeg",
+      "width": 853,
+      "height": 1280,
       "image": "/images/collections/atp-events/atp-events-08-1280.webp",
       "fullImage": "/images/collections/atp-events/atp-events-08-1920.webp",
-      "srcSet": "/images/collections/atp-events/atp-events-08-640.webp 640w, /images/collections/atp-events/atp-events-08-1280.webp 1280w, /images/collections/atp-events/atp-events-08-1920.webp 1920w"
+      "srcSet": "/images/collections/atp-events/atp-events-08-640.webp 640w, /images/collections/atp-events/atp-events-08-1280.webp 853w, /images/collections/atp-events/atp-events-08-1920.webp 853w"
     }
   ],
   "after-hours": [

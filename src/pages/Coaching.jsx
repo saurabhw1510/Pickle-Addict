@@ -1,6 +1,9 @@
 import { coachingPrograms } from "../data/flow";
 import { Button, Reveal, SectionHeading } from "../components/UI";
 import { PageHero } from "../components/Flow";
+import PhotoCarousel from "../components/PhotoCarousel";
+import { homeEventPhoto } from "../data/eventPhotos";
+import { imageSources } from "../data/content";
 
 export default function Coaching() {
   return (
@@ -14,13 +17,25 @@ export default function Coaching() {
       <section className="wrap flow-columns coaching-intro">
         <Reveal>
           <figure className="coaching-photo">
-            <img
-              src="/images/tejas-1280.webp"
-              srcSet="/images/tejas-640.webp 640w, /images/tejas-1280.webp 768w"
-              sizes="(max-width: 767px) 100vw, 50vw"
-              alt="Tejas on a pickleball court holding a paddle and an award"
-              width="768"
-              height="1024"
+            <PhotoCarousel
+              label="Coaching photos"
+              photos={[
+                {
+                  src: "/images/tejas-1280.webp",
+                  srcSet:
+                    "/images/tejas-640.webp 640w, /images/tejas-1280.webp 768w",
+                  alt: "Coach Tejas on a pickleball court holding a paddle and an award",
+                  width: 768,
+                  height: 1024,
+                },
+                {
+                  src: homeEventPhoto.image,
+                  srcSet: imageSources(homeEventPhoto.image),
+                  alt: "Player practising a low pickleball return",
+                  width: homeEventPhoto.width,
+                  height: homeEventPhoto.height,
+                },
+              ]}
             />
             <figcaption>Coach Tejas on court.</figcaption>
           </figure>

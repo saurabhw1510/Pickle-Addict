@@ -25,7 +25,7 @@ const details = {
       "Night match at an ATP event",
       "Player lunging for a low shot",
       "Player reaching for a low return",
-      "Player rallying beside an event banner",
+      "Player swinging at a pickleball during an ATP event",
     ],
   },
   "after-hours": {

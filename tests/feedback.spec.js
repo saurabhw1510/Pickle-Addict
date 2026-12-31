@@ -79,11 +79,15 @@ test("events is a gallery-only page and coaching shows Tejas and the four reques
       ];
     });
   expect(alignedActions.every((difference) => difference <= 1)).toBe(true);
-  await expect(page.locator(".coaching-photo img")).toHaveCount(1);
-  await expect(page.locator(".coaching-photo img")).toHaveAttribute(
-    "src",
-    "/images/tejas-1280.webp",
+  await expect(page.locator(".coaching-photo .swiper-slide img")).toHaveCount(
+    2,
   );
+  await expect(
+    page.locator(".coaching-photo .swiper-slide img").first(),
+  ).toHaveAttribute("src", "/images/tejas-1280.webp");
+  await expect(
+    page.locator(".coaching-photo .swiper-slide img").nth(1),
+  ).toHaveAttribute("src", "/images/events/pickleaddict-night-57-1280.webp");
   await expect(page.locator(".coaching-photo figcaption")).toHaveText(
     "Coach Tejas on court.",
   );
@@ -265,8 +269,16 @@ test("About focuses on four founder stages and Tejas", async ({ page }) => {
     "Tournament Organizer",
   ]);
   await expect(page.getByText("Entrepreneur", { exact: true })).toHaveCount(0);
-  const founderPhoto = page.locator(".founder-photo img");
-  await expect(founderPhoto).toHaveAttribute("src", "/images/coach-1200.webp");
+  const founderPhotos = page.locator(".founder-photo .swiper-slide img");
+  await expect(founderPhotos).toHaveCount(3);
+  for (const [index, src] of [
+    "/images/tejas-1280.webp",
+    "/images/home-banner-cutout-1280.webp",
+    "/images/tejas-main-1280.webp",
+  ].entries()) {
+    await expect(founderPhotos.nth(index)).toHaveAttribute("src", src);
+  }
+  const founderPhoto = founderPhotos.first();
   await founderPhoto.scrollIntoViewIfNeeded();
   await expect(founderPhoto).toHaveJSProperty("complete", true);
   expect(
@@ -306,10 +318,16 @@ test("editorial photos have one placement and removed images never appear", asyn
     for (const source of images) {
       expect(source).not.toMatch(/pickleaddict-night-(03|06)-/);
       const key = source.replace(/-(640|1200|1280|1920)\.webp$/, "");
-      expect(
-        seen.has(key),
-        `${key} repeats on ${seen.get(key)} and ${route}`,
-      ).toBe(false);
+      if (seen.has(key)) {
+        expect(
+          [
+            "/images/tejas",
+            "/images/home-banner-cutout",
+            "/images/events/pickleaddict-night-57",
+          ],
+          `${key} repeats on ${seen.get(key)} and ${route}`,
+        ).toContain(key);
+      }
       seen.set(key, route);
     }
   }
