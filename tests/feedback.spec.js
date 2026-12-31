@@ -45,11 +45,10 @@ test("events is a gallery-only page and coaching shows Tejas and the four reques
   await page.emulateMedia({ reducedMotion: "reduce" });
   await visit(page, "/events");
   await expect(page.locator("#upcoming, #past, #results")).toHaveCount(0);
-  await expect(page.locator("main figure")).toHaveCount(4);
+  await expect(page).toHaveURL("/events/nights");
+  await expect(page.locator("main figure")).toHaveCount(6);
   await expect(page.locator(".page-hero .page-description")).toHaveCount(0);
-  await expect(
-    page.getByRole("link", { name: "View Event Photos" }),
-  ).toBeVisible();
+  await expect(page.locator(".page-hero")).not.toContainText("AFTER HOURS");
   await visit(page, "/coaching");
   await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(
     "BUILD YOUR NEXT LEVEL WITH PICKLEADDICT.",
@@ -189,19 +188,16 @@ test("event pages have no hero description and mobile galleries show two images 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 390, height: 844 });
   for (const route of [
-    "/events",
     "/events/nights",
     "/events/atp",
-    "/events/photos",
+    "/events/after-hours",
+    "/events/dink-dynasty",
   ]) {
     await visit(page, route);
     await expect(page.locator(".page-hero .page-description")).toHaveCount(0);
-    const grid = page.locator(".gallery-grid").first();
-    if (await grid.count()) {
-      const columns = await grid.evaluate(
-        (node) => getComputedStyle(node).gridTemplateColumns.split(" ").length,
-      );
-      expect(columns).toBe(2);
+    const gallery = page.locator(".event-collection-grid");
+    if (await gallery.count()) {
+      await expect(gallery).toHaveCSS("column-count", "2");
     }
   }
 });
@@ -284,9 +280,9 @@ test("editorial photos have one placement and removed images never appear", asyn
   const seen = new Map();
   for (const route of [
     "/",
-    "/events",
     "/events/nights",
-    "/events/photos",
+    "/events/atp",
+    "/events/after-hours",
     "/about",
     "/about/vault",
     "/coaching",
@@ -305,5 +301,5 @@ test("editorial photos have one placement and removed images never appear", asyn
       seen.set(key, route);
     }
   }
-  expect(seen.size).toBe(63);
+  expect(seen.size).toBe(48);
 });

@@ -7,13 +7,13 @@ import { Button } from "./components/UI";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
-import Events from "./pages/Events";
 import ATP from "./pages/ATP";
 import Coaching from "./pages/Coaching";
 import Vault from "./pages/Vault";
 import Stories from "./pages/Stories";
 import { BottomCTA, SectionNavigation } from "./components/Flow";
 import Nights from "./pages/Nights";
+import EventCollection from "./pages/EventCollection";
 import { motionTiming } from "./data/motion";
 import ScrollProgress from "./components/ScrollProgress";
 import PageLoader from "./components/PageLoader";
@@ -43,10 +43,11 @@ export default function App() {
       "/": "Find your game",
       "/about": "Our story",
       "/contact": "Let’s get on court",
-      "/events": "Events & tournaments",
+      "/events": "Pickle Addict Nights",
       "/events/atp": "ATP — Addicted To Pickleball",
       "/events/nights": "PickleAddict Nights",
-      "/events/photos": "Event photos",
+      "/events/after-hours": "After Hours",
+      "/events/dink-dynasty": "Dink Dynasty",
       "/coaching": "Coaching & Playmakers Academy",
       "/partners": "Brands & partners",
       "/about/vault": "The Vault",
@@ -85,11 +86,7 @@ export default function App() {
             <Route path="/contact" element={<Contact />} />
             <Route
               path="/events"
-              element={
-                <InSection section="events">
-                  <Events />
-                </InSection>
-              }
+              element={<LegacyRedirect to="/events/nights" />}
             />
             <Route
               path="/events/nights"
@@ -108,12 +105,24 @@ export default function App() {
               }
             />
             <Route
-              path="/events/photos"
+              path="/events/after-hours"
               element={
                 <InSection section="events">
-                  <Vault scope="events" />
+                  <EventCollection collection="after-hours" />
                 </InSection>
               }
+            />
+            <Route
+              path="/events/dink-dynasty"
+              element={
+                <InSection section="events">
+                  <EventCollection collection="dink-dynasty" />
+                </InSection>
+              }
+            />
+            <Route
+              path="/events/photos"
+              element={<LegacyRedirect to="/events/nights" />}
             />
             <Route path="/atp" element={<LegacyRedirect to="/events/atp" />} />
             <Route path="/coaching" element={<Coaching />} />
@@ -158,9 +167,10 @@ export default function App() {
           </Routes>
         </motion.main>
       </AnimatePresence>
-      {!["/coaching", "/partners", "/about", "/contact"].includes(
-        location.pathname,
-      ) && <BottomCTA />}
+      {!location.pathname.startsWith("/events") &&
+        !["/coaching", "/partners", "/about", "/contact"].includes(
+          location.pathname,
+        ) && <BottomCTA />}
       <Footer />
       <FloatingInstagram />
     </PageLoader>

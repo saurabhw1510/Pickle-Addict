@@ -60,10 +60,10 @@ export function BottomCTA() {
 
 const sectionLinks = {
   events: [
-    { to: "/events", label: "All events" },
     { to: "/events/nights", label: "PickleAddict Nights" },
     { to: "/events/atp", label: "ATP Events" },
-    { to: "/events/photos", label: "Event photos" },
+    { to: "/events/after-hours", label: "After Hours" },
+    { to: "/events/dink-dynasty", label: "Dink Dynasty" },
   ],
 };
 

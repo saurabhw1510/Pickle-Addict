@@ -8,6 +8,7 @@
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
     "images:optimize": "node scripts/optimize-images.mjs",
+    "images:collections": "node scripts/optimize-event-collections.mjs",
     "test": "playwright test",
     "format": "prettier --write src scripts tests *.js *.json index.html README.md"
   },

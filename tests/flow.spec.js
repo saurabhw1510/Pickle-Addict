@@ -6,7 +6,6 @@ test("coaching and partnership enquiries retain their intent", async ({
   for (const [route, label, subject] of [
     ["/coaching", "Book a Session", "Book a coaching session"],
     ["/partners", "Partner With Pickle Addict", "Partnership enquiry"],
-    ["/atp", "Ask About ATP", "ATP enquiry"],
   ]) {
     await page.goto(route);
     await page.locator(".page-loader").waitFor({ state: "detached" });
@@ -61,9 +60,10 @@ test("stories categories and mobile section navigation work", async ({
     .getByRole("navigation", { name: "Mobile navigation" })
     .getByRole("link", { name: "Events" })
     .click();
-  await expect(page).toHaveURL("/events");
+  await expect(page).toHaveURL("/events/nights");
   await page
-    .getByRole("link", { name: "View Event Photos", exact: true })
+    .getByRole("navigation", { name: "Events navigation" })
+    .getByRole("link", { name: "After Hours", exact: true })
     .click();
-  await expect(page).toHaveURL("/events/photos");
+  await expect(page).toHaveURL("/events/after-hours");
 });

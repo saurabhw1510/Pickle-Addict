@@ -1,0 +1,152 @@
+{
+  "pickleaddict-nights": [
+    {
+      "source": "File – 2026-04-18T18_45_31 (1).jpeg",
+      "width": 1280,
+      "height": 1920,
+      "image": "/images/collections/pickleaddict-nights/pickleaddict-nights-01-1280.webp",
+      "fullImage": "/images/collections/pickleaddict-nights/pickleaddict-nights-01-1920.webp",
+      "srcSet": "/images/collections/pickleaddict-nights/pickleaddict-nights-01-640.webp 640w, /images/collections/pickleaddict-nights/pickleaddict-nights-01-1280.webp 1280w, /images/collections/pickleaddict-nights/pickleaddict-nights-01-1920.webp 1920w"
+    },
+    {
+      "source": "File – 2026-04-18T18_45_31 (2).jpeg",
+      "width": 1280,
+      "height": 1920,
+      "image": "/images/collections/pickleaddict-nights/pickleaddict-nights-02-1280.webp",
+      "fullImage": "/images/collections/pickleaddict-nights/pickleaddict-nights-02-1920.webp",
+      "srcSet": "/images/collections/pickleaddict-nights/pickleaddict-nights-02-640.webp 640w, /images/collections/pickleaddict-nights/pickleaddict-nights-02-1280.webp 1280w, /images/collections/pickleaddict-nights/pickleaddict-nights-02-1920.webp 1920w"
+    },
+    {
+      "source": "File – 2026-04-18T18_45_31 (3).jpeg",
+      "width": 1280,
+      "height": 1920,
+      "image": "/images/collections/pickleaddict-nights/pickleaddict-nights-03-1280.webp",
+      "fullImage": "/images/collections/pickleaddict-nights/pickleaddict-nights-03-1920.webp",
+      "srcSet": "/images/collections/pickleaddict-nights/pickleaddict-nights-03-640.webp 640w, /images/collections/pickleaddict-nights/pickleaddict-nights-03-1280.webp 1280w, /images/collections/pickleaddict-nights/pickleaddict-nights-03-1920.webp 1920w"
+    },
+    {
+      "source": "File – 2026-04-18T18_45_31 (4).jpeg",
+      "width": 1280,
+      "height": 853,
+      "image": "/images/collections/pickleaddict-nights/pickleaddict-nights-04-1280.webp",
+      "fullImage": "/images/collections/pickleaddict-nights/pickleaddict-nights-04-1920.webp",
+      "srcSet": "/images/collections/pickleaddict-nights/pickleaddict-nights-04-640.webp 640w, /images/collections/pickleaddict-nights/pickleaddict-nights-04-1280.webp 1280w, /images/collections/pickleaddict-nights/pickleaddict-nights-04-1920.webp 1920w"
+    },
+    {
+      "source": "File – 2026-04-18T18_45_31.jpeg",
+      "width": 1280,
+      "height": 853,
+      "image": "/images/collections/pickleaddict-nights/pickleaddict-nights-05-1280.webp",
+      "fullImage": "/images/collections/pickleaddict-nights/pickleaddict-nights-05-1920.webp",
+      "srcSet": "/images/collections/pickleaddict-nights/pickleaddict-nights-05-640.webp 640w, /images/collections/pickleaddict-nights/pickleaddict-nights-05-1280.webp 1280w, /images/collections/pickleaddict-nights/pickleaddict-nights-05-1920.webp 1920w"
+    },
+    {
+      "source": "im.jpeg",
+      "width": 1280,
+      "height": 853,
+      "image": "/images/collections/pickleaddict-nights/pickleaddict-nights-06-1280.webp",
+      "fullImage": "/images/collections/pickleaddict-nights/pickleaddict-nights-06-1920.webp",
+      "srcSet": "/images/collections/pickleaddict-nights/pickleaddict-nights-06-640.webp 640w, /images/collections/pickleaddict-nights/pickleaddict-nights-06-1280.webp 1280w, /images/collections/pickleaddict-nights/pickleaddict-nights-06-1920.webp 1920w"
+    }
+  ],
+  "atp-events": [
+    {
+      "source": "MNP03235.jpeg",
+      "width": 1280,
+      "height": 853,
+      "image": "/images/collections/atp-events/atp-events-01-1280.webp",
+      "fullImage": "/images/collections/atp-events/atp-events-01-1920.webp",
+      "srcSet": "/images/collections/atp-events/atp-events-01-640.webp 640w, /images/collections/atp-events/atp-events-01-1280.webp 1280w, /images/collections/atp-events/atp-events-01-1920.webp 1920w"
+    },
+    {
+      "source": "MNP03247.jpeg",
+      "width": 1280,
+      "height": 1920,
+      "image": "/images/collections/atp-events/atp-events-02-1280.webp",
+      "fullImage": "/images/collections/atp-events/atp-events-02-1920.webp",
+      "srcSet": "/images/collections/atp-events/atp-events-02-640.webp 640w, /images/collections/atp-events/atp-events-02-1280.webp 1280w, /images/collections/atp-events/atp-events-02-1920.webp 1920w"
+    },
+    {
+      "source": "MNP03276.jpeg",
+      "width": 1280,
+      "height": 853,
+      "image": "/images/collections/atp-events/atp-events-03-1280.webp",
+      "fullImage": "/images/collections/atp-events/atp-events-03-1920.webp",
+      "srcSet": "/images/collections/atp-events/atp-events-03-640.webp 640w, /images/collections/atp-events/atp-events-03-1280.webp 1280w, /images/collections/atp-events/atp-events-03-1920.webp 1920w"
+    },
+    {
+      "source": "MNP03343.jpeg",
+      "width": 1280,
+      "height": 853,
+      "image": "/images/collections/atp-events/atp-events-04-1280.webp",
+      "fullImage": "/images/collections/atp-events/atp-events-04-1920.webp",
+      "srcSet": "/images/collections/atp-events/atp-events-04-640.webp 640w, /images/collections/atp-events/atp-events-04-1280.webp 1280w, /images/collections/atp-events/atp-events-04-1920.webp 1920w"
+    },
+    {
+      "source": "MNP03387.jpeg",
+      "width": 1280,
+      "height": 853,
+      "image": "/images/collections/atp-events/atp-events-05-1280.webp",
+      "fullImage": "/images/collections/atp-events/atp-events-05-1920.webp",
+      "srcSet": "/images/collections/atp-events/atp-events-05-640.webp 640w, /images/collections/atp-events/atp-events-05-1280.webp 1280w, /images/collections/atp-events/atp-events-05-1920.webp 1920w"
+    },
+    {
+      "source": "MNP03439.jpeg",
+      "width": 1280,
+      "height": 853,
+      "image": "/images/collections/atp-events/atp-events-06-1280.webp",
+      "fullImage": "/images/collections/atp-events/atp-events-06-1920.webp",
+      "srcSet": "/images/collections/atp-events/atp-events-06-640.webp 640w, /images/collections/atp-events/atp-events-06-1280.webp 1280w, /images/collections/atp-events/atp-events-06-1920.webp 1920w"
+    },
+    {
+      "source": "MNP03444.jpeg",
+      "width": 1280,
+      "height": 1920,
+      "image": "/images/collections/atp-events/atp-events-07-1280.webp",
+      "fullImage": "/images/collections/atp-events/atp-events-07-1920.webp",
+      "srcSet": "/images/collections/atp-events/atp-events-07-640.webp 640w, /images/collections/atp-events/atp-events-07-1280.webp 1280w, /images/collections/atp-events/atp-events-07-1920.webp 1920w"
+    },
+    {
+      "source": "MNP03457.jpeg",
+      "width": 1280,
+      "height": 853,
+      "image": "/images/collections/atp-events/atp-events-08-1280.webp",
+      "fullImage": "/images/collections/atp-events/atp-events-08-1920.webp",
+      "srcSet": "/images/collections/atp-events/atp-events-08-640.webp 640w, /images/collections/atp-events/atp-events-08-1280.webp 1280w, /images/collections/atp-events/atp-events-08-1920.webp 1920w"
+    }
+  ],
+  "after-hours": [
+    {
+      "source": "IMG_8925.HEIC",
+      "width": 1280,
+      "height": 1707,
+      "image": "/images/collections/after-hours/after-hours-01-1280.webp",
+      "fullImage": "/images/collections/after-hours/after-hours-01-1920.webp",
+      "srcSet": "/images/collections/after-hours/after-hours-01-640.webp 640w, /images/collections/after-hours/after-hours-01-1280.webp 1280w, /images/collections/after-hours/after-hours-01-1920.webp 1440w"
+    },
+    {
+      "source": "IMG_8981.HEIC",
+      "width": 1280,
+      "height": 1707,
+      "image": "/images/collections/after-hours/after-hours-02-1280.webp",
+      "fullImage": "/images/collections/after-hours/after-hours-02-1920.webp",
+      "srcSet": "/images/collections/after-hours/after-hours-02-640.webp 640w, /images/collections/after-hours/after-hours-02-1280.webp 1280w, /images/collections/after-hours/after-hours-02-1920.webp 1440w"
+    },
+    {
+      "source": "IMG_8984.HEIC",
+      "width": 1280,
+      "height": 1707,
+      "image": "/images/collections/after-hours/after-hours-03-1280.webp",
+      "fullImage": "/images/collections/after-hours/after-hours-03-1920.webp",
+      "srcSet": "/images/collections/after-hours/after-hours-03-640.webp 640w, /images/collections/after-hours/after-hours-03-1280.webp 1280w, /images/collections/after-hours/after-hours-03-1920.webp 1440w"
+    },
+    {
+      "source": "IMG_9726.HEIC",
+      "width": 1280,
+      "height": 1707,
+      "image": "/images/collections/after-hours/after-hours-04-1280.webp",
+      "fullImage": "/images/collections/after-hours/after-hours-04-1920.webp",
+      "srcSet": "/images/collections/after-hours/after-hours-04-640.webp 640w, /images/collections/after-hours/after-hours-04-1280.webp 1280w, /images/collections/after-hours/after-hours-04-1920.webp 1440w"
+    }
+  ]
+}

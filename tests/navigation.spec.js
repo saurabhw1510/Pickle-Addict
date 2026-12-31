@@ -45,21 +45,20 @@ test("legacy links preserve filters and route to the right parent", async ({
   ).toHaveAttribute("aria-pressed", "true");
 });
 
-test("event photos remain linked and the community archive route still works", async ({
+test("Events opens the Nights gallery and old photo links remain useful", async ({
   page,
 }) => {
   await page.goto("/events");
   await page.locator(".page-loader").waitFor({ state: "detached" });
-  await page
-    .getByRole("navigation", { name: "Events navigation", exact: true })
-    .getByRole("link", { name: "PickleAddict Nights", exact: true })
-    .click();
   await expect(page).toHaveURL("/events/nights");
-  await page
-    .getByRole("link", { name: "Explore Event Photos", exact: true })
-    .click();
-  await expect(page).toHaveURL("/events/photos");
-  await expect(page.locator("main figure")).toHaveCount(21);
+  await expect(
+    page
+      .getByRole("navigation", { name: "Events navigation", exact: true })
+      .getByRole("link", { name: "PickleAddict Nights", exact: true }),
+  ).toHaveAttribute("aria-current", "page");
+  await expect(page.locator("main figure")).toHaveCount(6);
+  await page.goto("/events/photos");
+  await expect(page).toHaveURL("/events/nights");
   await page.goto("/about");
   await page.locator(".page-loader").waitFor({ state: "detached" });
   await expect(
@@ -67,6 +66,53 @@ test("event photos remain linked and the community archive route still works", a
   ).toHaveCount(0);
   await page.goto("/about/vault");
   await expect(page).toHaveURL("/about/vault");
+});
+
+test("Events shows exactly four collection tabs", async ({ page }) => {
+  await page.goto("/events");
+  await page.locator(".page-loader").waitFor({ state: "detached" });
+  const tabs = page.getByRole("navigation", { name: "Events navigation" });
+  await expect(tabs.getByRole("link")).toHaveText([
+    "PickleAddict Nights",
+    "ATP Events",
+    "After Hours",
+    "Dink Dynasty",
+  ]);
+  await tabs.getByRole("link", { name: "After Hours" }).click();
+  await expect(page).toHaveURL("/events/after-hours");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("AFTER");
+  await tabs.getByRole("link", { name: "Dink Dynasty" }).click();
+  await expect(page).toHaveURL("/events/dink-dynasty");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("DINK");
+});
+
+test("each Events gallery uses only its own uploaded folder", async ({
+  page,
+}) => {
+  for (const [route, folder, count] of [
+    ["/events/nights", "pickleaddict-nights", 6],
+    ["/events/atp", "atp-events", 8],
+    ["/events/after-hours", "after-hours", 4],
+  ]) {
+    await page.goto(route);
+    await page.locator(".page-loader").waitFor({ state: "detached" });
+    const photos = page.locator(".event-collection-grid img");
+    await expect(photos).toHaveCount(count);
+    expect(
+      await photos.evaluateAll(
+        (images, prefix) =>
+          images.every((image) => image.getAttribute("src").startsWith(prefix)),
+        `/images/collections/${folder}/`,
+      ),
+    ).toBe(true);
+  }
+  await page.goto("/events/nights");
+  await expect(page.locator(".page-hero")).not.toContainText("AFTER HOURS");
+  await page.goto("/events/dink-dynasty");
+  await expect(page.locator(".event-collection-grid img")).toHaveCount(0);
+  await expect(
+    page.getByRole("heading", { name: "Dink Dynasty photos are coming soon." }),
+  ).toBeVisible();
 });
 
 for (const width of [360, 390]) {
@@ -95,7 +141,7 @@ for (const width of [360, 390]) {
     const menu = page.getByRole("navigation", { name: "Mobile navigation" });
     await expect(menu.getByRole("link")).toHaveCount(5);
     await menu.getByRole("link", { name: "Events", exact: false }).click();
-    await expect(page).toHaveURL("/events");
+    await expect(page).toHaveURL("/events/nights");
     await page
       .getByRole("navigation", { name: "Events navigation", exact: true })
       .getByRole("link", { name: "ATP Events", exact: true })
@@ -119,6 +165,10 @@ test("supplied branding and event photos load, with portrait photos preserved", 
   await expect(page.locator("main figure")).toHaveCount(6);
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
+    await expect(page.locator(".event-collection-grid")).toHaveCSS(
+      "column-count",
+      "2",
+    );
     for (const image of await page.locator("main img").all()) {
       await image.scrollIntoViewIfNeeded();
       await expect(image).toHaveJSProperty("complete", true);
@@ -132,17 +182,13 @@ test("supplied branding and event photos load, with portrait photos preserved", 
       fullPage: true,
     });
   }
-  await page.goto("/events/photos?category=PickleAddict%20Nights");
+  await page.goto("/events/atp");
   await page.locator(".page-loader").waitFor({ state: "detached" });
-  await expect(page.locator("main figure")).toHaveCount(21);
-  await expect(page.locator("img.portrait-photo")).toHaveCount(0);
-  for (const photo of await page.locator("main figure img").all()) {
-    const dimensions = await photo.evaluate((image) => ({
-      width: image.width,
-      height: image.height,
-    }));
-    expect(dimensions.width).toBeGreaterThanOrEqual(dimensions.height);
-  }
+  await expect(page.locator("main figure")).toHaveCount(8);
+  await expect(page.locator("main figure img").first()).toHaveAttribute(
+    "src",
+    /\/images\/collections\/atp-events\//,
+  );
   await page.goto("/about/vault?category=PickleAddict%20Nights");
   await page.locator(".page-loader").waitFor({ state: "detached" });
   const portrait = page.locator("img.portrait-photo").first();

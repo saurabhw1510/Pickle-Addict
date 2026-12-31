@@ -125,6 +125,61 @@
   gap: 24px;
   padding-top: 40px;
 }
+.event-collection-section {
+  padding-top: 12px;
+  padding-bottom: var(--page-section-gap, 88px);
+}
+.event-collection-count {
+  margin-bottom: 22px;
+  color: var(--green);
+}
+.event-collection-grid {
+  columns: 2;
+  column-gap: 20px;
+}
+.event-collection-grid figure {
+  break-inside: avoid;
+  margin: 0 0 18px;
+}
+.event-collection-grid a {
+  display: block;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #e9ede2;
+}
+.event-collection-grid img {
+  width: 100%;
+  height: auto;
+  transition: transform 550ms var(--motion-ease);
+}
+.event-collection-grid a:hover img {
+  transform: scale(1.025);
+}
+@media (prefers-reduced-motion: reduce) {
+  .event-collection-grid img {
+    transition: none;
+  }
+}
+.hub-navigation {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.hub-navigation a {
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+@media (max-width: 767px) {
+  .hub-navigation {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .event-collection-grid {
+    column-gap: 10px;
+  }
+  .event-collection-grid figure {
+    margin-bottom: 10px;
+  }
+}
 .event-categories h2,
 .night-memories h3 {
   font-size: 25px;

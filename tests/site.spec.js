@@ -17,6 +17,8 @@ const routes = [
   "/events",
   "/events/nights",
   "/events/atp",
+  "/events/after-hours",
+  "/events/dink-dynasty",
   "/events/photos",
   "/coaching",
   "/partners",
