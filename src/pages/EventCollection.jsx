@@ -60,9 +60,14 @@ export default function EventCollection({ collection }) {
             <p className="eyebrow event-collection-count">
               ON COURT / {String(photos.length).padStart(2, "0")} PHOTOS
             </p>
-            <div className="event-collection-grid">
+            <div className="event-collection-grid" data-collection={collection}>
               {photos.map((photo, index) => (
-                <figure key={photo.image}>
+                <figure
+                  key={photo.image}
+                  className={
+                    photo.height > photo.width ? "is-portrait" : undefined
+                  }
+                >
                   <a
                     href={photo.fullImage}
                     target="_blank"

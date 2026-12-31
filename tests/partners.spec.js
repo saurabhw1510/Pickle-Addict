@@ -47,6 +47,7 @@ test("desktop partner marquee keeps all seven logos and pause control", async ({
     "Total Sports & Fitness",
   ]);
   await expect(track).toHaveCSS("animation-name", "partner-drift");
+  await expect(track).toHaveCSS("animation-duration", "10.5s");
   await expect(
     carousel.getByRole("link", {
       name: "Visit Pickleball Thane on Instagram (new tab)",
@@ -145,6 +146,13 @@ test("both mobile Swiper rows auto advance and allow dragging", async ({
   const rows = page.locator(".partner-mobile-slider");
   const first = rows.nth(0);
   const second = rows.nth(1);
+  for (const row of [first, second]) {
+    expect(
+      await row
+        .locator(".swiper")
+        .evaluate((node) => node.swiper.params.autoplay.delay),
+    ).toBe(1500);
+  }
   const firstIndex = await sliderIndex(first);
   const secondIndex = await sliderIndex(second);
   await page.clock.runFor(2900);

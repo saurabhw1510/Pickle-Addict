@@ -82,7 +82,7 @@ function DesktopPartnerCarousel({ partners }) {
       >
         <div
           className="partner-marquee-track"
-          style={{ "--marquee-duration": `${partners.length * 5}s` }}
+          style={{ "--marquee-duration": `${partners.length * 1.5}s` }}
         >
           <ul className="partner-marquee-group">
             {partners.map((partner) => (
@@ -180,8 +180,8 @@ function MobilePartnerCarousel({ partners }) {
 
   return (
     <div className="partner-mobile-carousel" aria-label="Brand partners">
-      <MobilePartnerSlider partners={first} label="Featured" delay={2800} />
-      <MobilePartnerSlider partners={rest} label="Community" delay={3500} />
+      <MobilePartnerSlider partners={first} label="Featured" delay={1500} />
+      <MobilePartnerSlider partners={rest} label="Community" delay={1500} />
     </div>
   );
 }

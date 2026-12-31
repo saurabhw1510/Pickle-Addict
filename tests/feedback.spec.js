@@ -197,7 +197,10 @@ test("event pages have no hero description and mobile galleries show two images 
     await expect(page.locator(".page-hero .page-description")).toHaveCount(0);
     const gallery = page.locator(".event-collection-grid");
     if (await gallery.count()) {
-      await expect(gallery).toHaveCSS("column-count", "2");
+      const columns = await gallery.evaluate(
+        (node) => getComputedStyle(node).gridTemplateColumns.split(" ").length,
+      );
+      expect(columns).toBe(2);
     }
   }
 });

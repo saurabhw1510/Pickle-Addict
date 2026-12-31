@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
-import { images, imageSources } from "../data/content";
+import { images, imageSources, navigation } from "../data/content";
 import { motionTiming } from "../data/motion";
 import { AnimatedText, AnimatedImage, Button, Reveal } from "../components/UI";
 import Stats from "../components/Stats";
@@ -50,6 +51,17 @@ export default function Home() {
         </div>
         <span className="night-caption">LIGHTS ON. GAME ON.</span>
       </section>
+      <nav className="wrap home-mobile-nav" aria-label="Explore the site">
+        <p className="eyebrow">FIND YOUR WAY IN</p>
+        <div className="home-mobile-nav-links">
+          {[...navigation, { to: "/contact", label: "Contact" }].map((link) => (
+            <Link to={link.to} key={link.to}>
+              {link.label}
+              <ArrowUpRight size={17} aria-hidden="true" />
+            </Link>
+          ))}
+        </div>
+      </nav>
       <section className="wrap home-next">
         <Reveal className="next-event">
           <Link

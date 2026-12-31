@@ -137,6 +137,17 @@ for (const width of [360, 390]) {
         exact: true,
       }),
     ).toBeVisible();
+    const quickLinks = page.getByRole("navigation", {
+      name: "Explore the site",
+    });
+    await expect(quickLinks.getByRole("link")).toHaveText([
+      "Events",
+      "Coaching",
+      "Partners",
+      "About",
+      "Contact",
+    ]);
+    await expect(quickLinks).toBeVisible();
     await page.getByRole("button", { name: "Open menu" }).click();
     const menu = page.getByRole("navigation", { name: "Mobile navigation" });
     await expect(menu.getByRole("link")).toHaveCount(5);
@@ -166,8 +177,8 @@ test("supplied branding and event photos load, with portrait photos preserved", 
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await expect(page.locator(".event-collection-grid")).toHaveCSS(
-      "column-count",
-      "2",
+      "display",
+      "grid",
     );
     for (const image of await page.locator("main img").all()) {
       await image.scrollIntoViewIfNeeded();
@@ -200,6 +211,17 @@ test("supplied branding and event photos load, with portrait photos preserved", 
       (image) => image.naturalHeight > image.naturalWidth,
     ),
   ).toBe(true);
+});
+
+test("mobile home page links open the matching pages", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.locator(".page-loader").waitFor({ state: "detached" });
+  await page
+    .getByRole("navigation", { name: "Explore the site" })
+    .getByRole("link", { name: "Partners" })
+    .click();
+  await expect(page).toHaveURL("/partners");
 });
 
 test("home banner, simplified layout, Tejas photo, and favicon render correctly", async ({

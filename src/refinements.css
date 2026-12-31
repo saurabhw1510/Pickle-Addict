@@ -134,22 +134,39 @@
   color: var(--green);
 }
 .event-collection-grid {
-  columns: 2;
-  column-gap: 20px;
+  --gallery-gap: 20px;
+  --gallery-width: min(1280px, calc(100vw - 112px));
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: calc((var(--gallery-width) - var(--gallery-gap)) / 3);
+  grid-auto-flow: dense;
+  gap: var(--gallery-gap);
 }
 .event-collection-grid figure {
-  break-inside: avoid;
-  margin: 0 0 18px;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+}
+.event-collection-grid .is-portrait {
+  grid-row: span 2;
+}
+.event-collection-grid[data-collection="pickleaddict-nights"]
+  figure:last-child {
+  grid-column: span 2;
+  grid-row: span 2;
 }
 .event-collection-grid a {
   display: block;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
   border-radius: 6px;
   background: #e9ede2;
 }
 .event-collection-grid img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
   transition: transform 550ms var(--motion-ease);
 }
 .event-collection-grid a:hover img {
@@ -174,10 +191,8 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .event-collection-grid {
-    column-gap: 10px;
-  }
-  .event-collection-grid figure {
-    margin-bottom: 10px;
+    --gallery-gap: 10px;
+    --gallery-width: calc(100vw - 40px);
   }
 }
 .event-categories h2,
@@ -250,6 +265,9 @@
 }
 .home-next {
   padding-block: 55px 35px;
+}
+.home-mobile-nav {
+  display: none;
 }
 .next-event {
   display: grid;
@@ -351,6 +369,39 @@
   font-size: 12px;
 }
 @media (max-width: 767px) {
+  .home-mobile-nav {
+    display: block;
+    padding-block: 24px 6px;
+  }
+  .home-mobile-nav > .eyebrow {
+    margin-bottom: 12px;
+    color: var(--green);
+  }
+  .home-mobile-nav-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .home-mobile-nav-links a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 50px;
+    padding: 11px 13px;
+    border: 1px solid #bac5ad;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .home-mobile-nav-links a:last-child {
+    grid-column: 1 / -1;
+    background: var(--lime);
+    border-color: var(--lime);
+  }
+  .home-mobile-nav-links svg {
+    flex: 0 0 auto;
+  }
   .home-landing .after-hours-hero {
     min-height: clamp(510px, calc(100svh - 74px), 640px);
     display: flex;
