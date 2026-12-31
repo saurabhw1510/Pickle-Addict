@@ -9,7 +9,6 @@ export default function Events() {
       <PageHero
         eyebrow="PICKLE ADDICT / EVENTS"
         lines={["BRING YOUR", "GAME."]}
-        description="The rallies, the people, and the moments that stay with you."
       />
       <section id="galleries" className="wrap section-space">
         <Reveal>

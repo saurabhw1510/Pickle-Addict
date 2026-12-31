@@ -3,17 +3,19 @@ import { ArrowUpRight } from "lucide-react";
 import { AnimatedText, Ball, Button, Reveal, StaggerLink } from "./UI";
 import { bottomActions } from "../data/flow";
 
-export function PageHero({ eyebrow, lines, description }) {
+export function PageHero({ eyebrow, lines, description, className = "" }) {
   return (
-    <section className="page-hero wrap flow-hero">
+    <section className={`page-hero wrap flow-hero ${className}`}>
       <p className="eyebrow">
         <span />
         {eyebrow}
       </p>
       <AnimatedText lines={lines} />
-      <Reveal className="page-description">
-        <p>{description}</p>
-      </Reveal>
+      {description && (
+        <Reveal className="page-description">
+          <p>{description}</p>
+        </Reveal>
+      )}
       <Ball className="about-ball" />
     </section>
   );
@@ -63,18 +65,13 @@ const sectionLinks = {
     { to: "/events/atp", label: "ATP Events" },
     { to: "/events/photos", label: "Event photos" },
   ],
-  about: [
-    { to: "/about", label: "Our story" },
-    { to: "/about/stories", label: "Community stories" },
-    { to: "/about/vault", label: "The Vault" },
-  ],
 };
 
 export function SectionNavigation({ section }) {
   return (
     <nav
       className="section-nav wrap hub-navigation"
-      aria-label={`${section === "events" ? "Events" : "About"} navigation`}
+      aria-label="Events navigation"
     >
       {sectionLinks[section].map((link) => (
         <NavLink key={link.to} to={link.to} end>

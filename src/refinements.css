@@ -198,9 +198,8 @@
 }
 .next-event {
   display: grid;
-  grid-template-columns: 0.75fr 1fr;
-  align-items: center;
-  gap: 45px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 30px;
 }
 .next-event-photo {
   overflow: hidden;
@@ -208,7 +207,8 @@
 }
 .next-event-photo img {
   width: 100%;
-  height: 245px;
+  height: clamp(280px, 38vw, 480px);
+  object-fit: cover;
   transition: transform 550ms var(--motion-ease);
 }
 .next-event-photo:hover img {
@@ -351,12 +351,10 @@
     padding-block: 28px 22px;
   }
   .next-event {
-    grid-template-columns: 0.65fr 1fr;
-    gap: 18px;
-    align-items: start;
+    gap: 20px;
   }
   .next-event-photo img {
-    height: 190px;
+    height: clamp(210px, 60vw, 310px);
     object-position: 50%;
   }
   .next-event .eyebrow {
@@ -590,6 +588,73 @@ header .logo > span {
 .program-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
+.coaching-photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+}
+.coaching-intro .coaching-photo figcaption {
+  position: absolute;
+  right: 8px;
+  bottom: 16px;
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 4px;
+  background: #111c16db;
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+}
+.coaching-intro .coaching-photo img {
+  border-radius: 0;
+}
+.coaching-hero h1 {
+  max-width: 100%;
+  font-size: clamp(35px, 9.5vw, 86px);
+}
+.coaching-hero {
+  padding-bottom: 45px;
+}
+.coaching-programs {
+  padding-block: 70px 80px;
+}
+.coaching-programs .section-heading {
+  margin-bottom: 30px;
+}
+.coaching-programs .program-grid {
+  gap: 16px;
+}
+.coaching-programs .feature-card {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 22px;
+}
+.coaching-programs .feature-card h3 {
+  margin: 14px 0 12px;
+}
+.coaching-programs .feature-card .button {
+  margin-top: auto;
+  padding-top: 16px;
+  white-space: nowrap;
+}
+.founder-profile .flow-columns {
+  align-items: center;
+}
+.founder-photo {
+  margin: 0;
+}
+.founder-photo img {
+  width: 100%;
+  height: clamp(360px, 42vw, 540px);
+  object-fit: cover;
+  object-position: center 48%;
+  border-radius: 6px;
+}
+.founder-photo figcaption {
+  margin-top: 12px;
+  color: #586449;
+  font-size: 12px;
+}
 .compact-footer-actions {
   display: flex;
   align-items: center;
@@ -619,6 +684,20 @@ header .logo > span {
   margin-bottom: 24px;
 }
 @media (max-width: 767px) {
+  .partners-hero.page-hero {
+    padding-top: 34px;
+    padding-bottom: 20px;
+  }
+  .partners-hero .page-description {
+    margin-top: 12px;
+    line-height: 1.6;
+  }
+  .partners-section {
+    padding-block: 0 52px;
+  }
+  .partners-section .section-heading {
+    margin-bottom: 18px;
+  }
   header .logo > span {
     font-size: 26px;
   }
@@ -628,7 +707,34 @@ header .logo > span {
     flex-basis: 42px;
   }
   .program-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .coaching-hero {
+    padding-bottom: 28px;
+  }
+  .coaching-programs {
+    padding-block: 40px 55px;
+  }
+  .coaching-programs .program-grid {
+    gap: 10px;
+  }
+  .coaching-programs .feature-card {
+    padding: 16px 13px;
+  }
+  .coaching-programs .feature-card h3 {
+    font-size: 17px;
+    line-height: 1.3;
+    margin: 12px 0 10px;
+  }
+  .coaching-programs .feature-card .button {
+    gap: 6px;
+    font-size: 11px;
+  }
+  .coaching-programs .feature-card .button svg {
+    width: 13px;
+  }
+  .founder-photo img {
+    height: 420px;
   }
   .compact-footer-row {
     align-items: flex-start;
@@ -640,5 +746,89 @@ header .logo > span {
   }
   .contact-map {
     height: 330px;
+  }
+}
+
+/* A shared spacing rhythm across page heroes, sections, and page endings. */
+:root {
+  --page-section-gap: clamp(64px, 6vw, 88px);
+  --page-heading-gap: clamp(26px, 3vw, 38px);
+}
+.section-space {
+  padding-block: var(--page-section-gap);
+}
+.night-memories {
+  padding-top: 0;
+}
+.section-heading {
+  margin-bottom: var(--page-heading-gap);
+}
+.page-hero {
+  padding-top: clamp(56px, 5vw, 72px);
+  padding-bottom: clamp(38px, 4vw, 52px);
+}
+.flow-columns {
+  gap: clamp(28px, 4vw, 52px);
+}
+.mission {
+  padding-block: var(--page-section-gap);
+}
+.partners-section,
+.vault-section {
+  padding-bottom: var(--page-section-gap);
+}
+.contact-section {
+  gap: clamp(36px, 5vw, 72px);
+  padding-block: 8px var(--page-section-gap);
+}
+.contact-details {
+  gap: 24px;
+  margin: 32px 0 18px;
+}
+.contact-details > div {
+  border-top: 1px solid #c5ceba;
+  padding-top: 18px;
+}
+.map-section {
+  margin-bottom: var(--page-section-gap);
+}
+
+@media (max-width: 767px) {
+  :root {
+    --page-section-gap: clamp(48px, 8vw, 60px);
+    --page-heading-gap: 24px;
+  }
+  .page-hero {
+    padding-top: 42px;
+    padding-bottom: 30px;
+  }
+  .hub-navigation + .page-hero {
+    padding-top: 30px;
+  }
+  .partners-hero.page-hero {
+    padding-top: 30px;
+    padding-bottom: 18px;
+  }
+  .coaching-hero.page-hero {
+    padding-bottom: 26px;
+  }
+  .coaching-programs {
+    padding-block: 40px var(--page-section-gap);
+  }
+  .partners-section {
+    padding-bottom: var(--page-section-gap);
+  }
+  .flow-columns {
+    gap: 26px;
+  }
+  .contact-section {
+    gap: 32px;
+  }
+  .contact-details {
+    gap: 16px;
+    margin: 26px 0 16px;
+  }
+  .contact-details > div {
+    padding-top: 14px;
   }
 }

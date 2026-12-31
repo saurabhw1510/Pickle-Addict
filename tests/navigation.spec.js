@@ -45,7 +45,7 @@ test("legacy links preserve filters and route to the right parent", async ({
   ).toHaveAttribute("aria-pressed", "true");
 });
 
-test("event photos and community memories are reachable within their sections", async ({
+test("event photos remain linked and the community archive route still works", async ({
   page,
 }) => {
   await page.goto("/events");
@@ -62,7 +62,10 @@ test("event photos and community memories are reachable within their sections", 
   await expect(page.locator("main figure")).toHaveCount(21);
   await page.goto("/about");
   await page.locator(".page-loader").waitFor({ state: "detached" });
-  await page.getByRole("link", { name: "Open the Vault", exact: true }).click();
+  await expect(
+    page.getByRole("navigation", { name: "About navigation" }),
+  ).toHaveCount(0);
+  await page.goto("/about/vault");
   await expect(page).toHaveURL("/about/vault");
 });
 
@@ -80,11 +83,13 @@ for (const width of [360, 390]) {
     console.log(`Mobile homepage at ${width}px: ${height}px tall`);
     const primaryAction = page
       .locator(".hero-buttons")
-      .getByRole("link", { name: "Explore the Nights" });
+      .getByRole("link", { name: "Explore Events" });
     const actionBox = await primaryAction.boundingBox();
     expect(actionBox.y + actionBox.height).toBeLessThan(844);
     await expect(
-      page.getByText("PICKLE ADDICT / PLAY. TRAIN. CONNECT.", { exact: true }),
+      page.getByText("PICKLE ADDICT / TOURNAMENT. TRAIN. CONNECT.", {
+        exact: true,
+      }),
     ).toBeVisible();
     await page.getByRole("button", { name: "Open menu" }).click();
     const menu = page.getByRole("navigation", { name: "Mobile navigation" });

@@ -7,6 +7,7 @@ export default function Partners() {
   return (
     <>
       <PageHero
+        className="partners-hero"
         eyebrow="PICKLE ADDICT / BRANDS & PARTNERS"
         lines={["GROW THE", "GAME."]}
         description="Bringing brands, sport, and community onto the same court."

@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Navbar from "./components/Navbar";
@@ -10,7 +10,6 @@ import Contact from "./pages/Contact";
 import Events from "./pages/Events";
 import ATP from "./pages/ATP";
 import Coaching from "./pages/Coaching";
-import Partners from "./pages/Partners";
 import Vault from "./pages/Vault";
 import Stories from "./pages/Stories";
 import { BottomCTA, SectionNavigation } from "./components/Flow";
@@ -18,6 +17,9 @@ import Nights from "./pages/Nights";
 import { motionTiming } from "./data/motion";
 import ScrollProgress from "./components/ScrollProgress";
 import PageLoader from "./components/PageLoader";
+import FloatingInstagram from "./components/FloatingInstagram";
+
+const Partners = lazy(() => import("./pages/Partners"));
 
 function LegacyRedirect({ to }) {
   const location = useLocation();
@@ -79,14 +81,7 @@ export default function App() {
         >
           <Routes location={location}>
             <Route path="/" element={<Home />} />
-            <Route
-              path="/about"
-              element={
-                <InSection section="about">
-                  <About />
-                </InSection>
-              }
-            />
+            <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
             <Route
               path="/events"
@@ -122,23 +117,22 @@ export default function App() {
             />
             <Route path="/atp" element={<LegacyRedirect to="/events/atp" />} />
             <Route path="/coaching" element={<Coaching />} />
-            <Route path="/partners" element={<Partners />} />
             <Route
-              path="/about/vault"
+              path="/partners"
               element={
-                <InSection section="about">
-                  <Vault />
-                </InSection>
+                <Suspense
+                  fallback={
+                    <div className="wrap section-space" role="status">
+                      Loading partners…
+                    </div>
+                  }
+                >
+                  <Partners />
+                </Suspense>
               }
             />
-            <Route
-              path="/about/stories"
-              element={
-                <InSection section="about">
-                  <Stories />
-                </InSection>
-              }
-            />
+            <Route path="/about/vault" element={<Vault />} />
+            <Route path="/about/stories" element={<Stories />} />
             <Route
               path="/vault"
               element={<LegacyRedirect to="/about/vault" />}
@@ -164,8 +158,11 @@ export default function App() {
           </Routes>
         </motion.main>
       </AnimatePresence>
-      <BottomCTA />
+      {!["/coaching", "/partners", "/about", "/contact"].includes(
+        location.pathname,
+      ) && <BottomCTA />}
       <Footer />
+      <FloatingInstagram />
     </PageLoader>
   );
 }

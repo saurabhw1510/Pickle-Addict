@@ -30,7 +30,11 @@ export default function Vault({ scope = "community" }) {
             : "ABOUT / THE VAULT"
         }
         lines={["THE GAME.", "THE MOMENTS."]}
-        description="Tournament energy. Familiar faces. Everything that makes this our community."
+        description={
+          scope === "events"
+            ? undefined
+            : "Tournament energy. Familiar faces. Everything that makes this our community."
+        }
       />
       <section className="wrap vault-section">
         <div className="filter-list" role="group" aria-label="Filter photos">
@@ -81,7 +85,7 @@ export default function Vault({ scope = "community" }) {
                     <img
                       src={photo.image}
                       srcSet={imageSources(photo.image)}
-                      sizes="(max-width: 767px) 100vw, 50vw"
+                      sizes="50vw"
                       decoding="async"
                       alt={photo.alt}
                       loading="lazy"

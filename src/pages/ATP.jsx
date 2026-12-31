@@ -7,7 +7,6 @@ export default function ATP() {
       <PageHero
         eyebrow="ATP / ADDICTED TO PICKLEBALL"
         lines={["ADDICTED TO", "PICKLEBALL."]}
-        description="A dedicated home for ATP: the concept, the Service Points, and the moments between."
       />
       <section className="mission">
         <div className="wrap">

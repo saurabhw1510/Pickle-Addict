@@ -1,0 +1,37 @@
+.floating-instagram {
+  position: fixed;
+  right: max(22px, env(safe-area-inset-right));
+  bottom: max(22px, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 55px;
+  min-height: 55px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #6e36c6, #c13584 48%, #e6683c);
+  box-shadow: 0 10px 28px #111c1640;
+  color: #fff;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.floating-instagram:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px #111c1659;
+}
+
+@media (max-width: 767px) {
+  .floating-instagram {
+    width: 54px;
+    min-height: 54px;
+    padding: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-instagram {
+    transition: none;
+  }
+}

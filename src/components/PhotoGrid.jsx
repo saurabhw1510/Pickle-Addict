@@ -14,7 +14,7 @@ export default function PhotoGrid({ photos }) {
             <img
               src={photo.image}
               srcSet={imageSources(photo.image)}
-              sizes="(max-width: 767px) 100vw, 50vw"
+              sizes="50vw"
               alt={photo.alt}
               loading="lazy"
               decoding="async"

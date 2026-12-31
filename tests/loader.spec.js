@@ -42,7 +42,7 @@ test("pickleball intro shows both players for the configured duration, then unlo
   await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
   await page
     .locator(".hero-buttons")
-    .getByRole("link", { name: "Explore the Nights" })
+    .getByRole("link", { name: "Explore Events" })
     .click();
   await expect(page).toHaveURL("/events/nights");
   await expect(loader).toHaveCount(0);

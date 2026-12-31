@@ -97,6 +97,46 @@
     transform: translateX(-50%);
   }
 }
+.partner-mobile-carousel {
+  display: grid;
+  gap: 22px;
+  margin-top: 4px;
+}
+.partner-mobile-slider {
+  min-width: 0;
+}
+.partner-mobile-slider + .partner-mobile-slider {
+  border-top: 1px solid #dce2d5;
+  padding-top: 22px;
+}
+.partner-mobile-slider .swiper {
+  overflow: hidden;
+  padding: 3px 0 4px;
+}
+.partner-mobile-slider .swiper-slide {
+  height: auto;
+}
+.partner-mobile-slider .partner-marquee-item {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+}
+.partner-mobile-slider .partner-logo-surface {
+  height: 128px;
+  padding: 16px;
+}
+.partner-mobile-slider .partner-logo-surface img {
+  height: 70px;
+}
+.partner-mobile-slider .partner-mark-label {
+  margin-top: 9px;
+  min-height: 32px;
+  font-size: 10px;
+  line-height: 1.4;
+}
+.partner-mobile-slider .partner-mark-label svg {
+  flex: 0 0 auto;
+}
 @media (max-width: 599px) {
   .partner-marquee-item {
     width: 210px;

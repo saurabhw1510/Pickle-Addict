@@ -47,10 +47,6 @@ export default function Footer() {
         <div>
           <span className="eyebrow">SAY HELLO</span>
           <Link to="/contact">Contact Us</Link>
-          <a href={`mailto:${brand.email}`}>
-            {brand.email}
-            <ArrowUpRight size={14} />
-          </a>
           <span>{brand.address}</span>
         </div>
         <div>

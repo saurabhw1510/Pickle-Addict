@@ -1,5 +1,4 @@
-import SimpleCarousel from "../components/SimpleCarousel";
-import { coachingPrograms, progression } from "../data/flow";
+import { coachingPrograms } from "../data/flow";
 import { Button, Reveal, SectionHeading } from "../components/UI";
 import { PageHero } from "../components/Flow";
 
@@ -7,44 +6,24 @@ export default function Coaching() {
   return (
     <>
       <PageHero
+        className="coaching-hero"
         eyebrow="PICKLE ADDICT / COACHING"
-        lines={["BUILD YOUR", "NEXT LEVEL."]}
+        lines={["BUILD YOUR NEXT LEVEL", "WITH PICKLEADDICT."]}
         description="From your first rally to a more confident game. Find the right way to train."
       />
       <section className="wrap flow-columns coaching-intro">
         <Reveal>
-          <SimpleCarousel
-            label="Coaching photos"
-            items={[
-              {
-                image: "/images/tejas-1280.webp",
-                srcSet:
-                  "/images/tejas-640.webp 640w, /images/tejas-1280.webp 768w",
-                alt: "Tejas on a pickleball court holding a paddle and an award",
-                caption: "Tejas, on court.",
-              },
-              {
-                image: "/images/coach-1200.webp",
-                srcSet:
-                  "/images/coach-640.webp 640w, /images/coach-1200.webp 1200w",
-                alt: "Coach on a pickleball court with a trophy and paddle",
-                caption: "A moment worth working for.",
-              },
-            ]}
-            renderItem={(photo) => (
-              <figure className="coaching-photo">
-                <img
-                  src={photo.image}
-                  srcSet={photo.srcSet}
-                  sizes="(max-width: 767px) 100vw, 50vw"
-                  alt={photo.alt}
-                  width="768"
-                  height="1024"
-                />
-                <figcaption>{photo.caption}</figcaption>
-              </figure>
-            )}
-          />
+          <figure className="coaching-photo">
+            <img
+              src="/images/tejas-1280.webp"
+              srcSet="/images/tejas-640.webp 640w, /images/tejas-1280.webp 768w"
+              sizes="(max-width: 767px) 100vw, 50vw"
+              alt="Tejas on a pickleball court holding a paddle and an award"
+              width="768"
+              height="1024"
+            />
+            <figcaption>Coach Tejas on court.</figcaption>
+          </figure>
         </Reveal>
         <Reveal>
           <p className="eyebrow">100+ PLAYERS TRAINED</p>
@@ -63,7 +42,7 @@ export default function Coaching() {
           </p>
         </Reveal>
       </section>
-      <section className="wrap section-space">
+      <section className="wrap section-space coaching-programs">
         <SectionHeading eyebrow="FIND YOUR WAY TO TRAIN">
           COACHING FOR YOUR GAME.
         </SectionHeading>
@@ -74,28 +53,16 @@ export default function Coaching() {
                 <span className="eyebrow">0{index + 1} / TRAIN</span>
                 <h3>{program.title}</h3>
                 <p>{program.text}</p>
-                <Button to="/contact?interest=coaching" variant="text">
-                  Enquire About Sessions
+                <Button
+                  to="/contact?interest=coaching"
+                  variant="text"
+                  aria-label={`Enquire about ${program.title}`}
+                >
+                  Enquire Now
                 </Button>
               </article>
             </Reveal>
           ))}
-        </div>
-      </section>
-      <section className="features-section section-space">
-        <div className="wrap">
-          <SectionHeading eyebrow="PLAYER PROGRESSION">
-            LEARN. BUILD. PLAY.
-          </SectionHeading>
-          <div className="progression-grid">
-            {progression.map(([title, text], index) => (
-              <Reveal key={title}>
-                <span className="eyebrow">STEP 0{index + 1}</span>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </Reveal>
-            ))}
-          </div>
         </div>
       </section>
     </>

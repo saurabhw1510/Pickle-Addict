@@ -30,7 +30,7 @@ export default function Home() {
         <div className="hero-content wrap">
           <p className="eyebrow">
             <span />
-            PICKLE ADDICT / PLAY. TRAIN. CONNECT.
+            PICKLE ADDICT / TOURNAMENT. TRAIN. CONNECT.
           </p>
           <AnimatedText lines={["FIND YOUR", "GAME."]} />
           <Reveal delay={0.14}>
@@ -40,7 +40,7 @@ export default function Home() {
               Good games. New faces. One more rally.
             </p>
             <div className="hero-buttons">
-              <Button to="/events/nights">Explore the Nights</Button>
+              <Button to="/events/nights">Explore Events</Button>
               <Button to="/coaching" variant="outline">
                 Find Your Training
               </Button>
@@ -60,7 +60,7 @@ export default function Home() {
             <AnimatedImage
               src={homeEventPhoto.image}
               srcSet={imageSources(homeEventPhoto.image)}
-              sizes="(max-width: 767px) 35vw, 40vw"
+              sizes="(max-width: 767px) 100vw, 90vw"
               alt="Player practising a low pickleball return"
               loading="lazy"
             />

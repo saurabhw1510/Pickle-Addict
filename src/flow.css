@@ -256,7 +256,7 @@
 }
 .founder-journey {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 22px;
   padding: 0;
   list-style: none;
@@ -378,7 +378,19 @@
     gap: 20px;
   }
   .gallery-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 12px;
+  }
+  .gallery-grid figcaption {
+    padding-top: 10px;
+  }
+  .gallery-grid .eyebrow {
+    font-size: 8px;
+  }
+  .gallery-grid h2,
+  .gallery-grid h3 {
+    font-size: 13px;
+    line-height: 1.35;
   }
   .founder-journey {
     grid-template-columns: 1fr;

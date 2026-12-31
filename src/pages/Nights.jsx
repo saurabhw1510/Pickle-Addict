@@ -19,7 +19,6 @@ export default function Nights() {
       <PageHero
         eyebrow="EVENTS / PICKLEADDICT NIGHTS"
         lines={["AFTER HOURS.", "TOGETHER."]}
-        description="Floodlit courts, friendly competition, and the people who make one more game impossible to resist."
       />
       <Reveal className="about-banner wrap">
         <AnimatedImage

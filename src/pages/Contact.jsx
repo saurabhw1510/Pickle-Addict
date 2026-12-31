@@ -1,7 +1,7 @@
 import { useRef, useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import { interests } from "../data/flow";
-import { Mail, Phone, MapPin, ArrowUpRight } from "lucide-react";
+import { Phone, MapPin, ArrowUpRight } from "lucide-react";
 import { brand } from "../data/content";
 import { createWhatsAppEnquiry } from "../data/enquiries";
 import { AnimatedText, Ball, Button, Reveal } from "../components/UI";
@@ -15,12 +15,6 @@ export default function Contact() {
     if (whatsappUrl) draftStatus.current?.focus();
   }, [whatsappUrl]);
   const details = [
-    {
-      icon: Mail,
-      label: "DROP US A LINE",
-      value: brand.email,
-      href: `mailto:${brand.email}`,
-    },
     {
       icon: Phone,
       label: "GIVE US A CALL",

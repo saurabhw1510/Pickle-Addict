@@ -13,10 +13,16 @@ test("home headline, transparent brand mark, and photo 57 match the review", asy
   await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(
     "FIND YOUR GAME.",
   );
+  await expect(page.locator(".after-hours-hero .eyebrow")).toContainText(
+    "TOURNAMENT. TRAIN. CONNECT.",
+  );
   await expect(page.locator(".next-event-photo img")).toHaveAttribute(
     "src",
     "/images/events/pickleaddict-night-57-1280.webp",
   );
+  const homePhoto = await page.locator(".next-event-photo").boundingBox();
+  const homeText = await page.locator(".next-event > div").boundingBox();
+  expect(homeText.y).toBeGreaterThanOrEqual(homePhoto.y + homePhoto.height);
   const logo = page.locator("header .brand-logo");
   await expect(logo).toHaveAttribute("src", "/images/logo-mark.webp");
   const transparency = await logo.evaluate((image) => {
@@ -33,37 +39,171 @@ test("home headline, transparent brand mark, and photo 57 match the review", asy
   ).toHaveAttribute("href", "https://www.instagram.com/pickleaddict_/");
 });
 
-test("events is a gallery-only page and coaching has four programmes and two photos", async ({
+test("events is a gallery-only page and coaching shows Tejas and the four requested programmes", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await visit(page, "/events");
   await expect(page.locator("#upcoming, #past, #results")).toHaveCount(0);
   await expect(page.locator("main figure")).toHaveCount(4);
+  await expect(page.locator(".page-hero .page-description")).toHaveCount(0);
   await expect(
     page.getByRole("link", { name: "View Event Photos" }),
   ).toBeVisible();
   await visit(page, "/coaching");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(
+    "BUILD YOUR NEXT LEVEL WITH PICKLEADDICT.",
+  );
+  await expect(page.locator(".coaching-hero .text-line")).toHaveCount(2);
   await expect(page.locator(".program-grid article")).toHaveCount(4);
   await expect(page.locator(".program-grid h3")).toHaveText([
+    "Playmakers Academy (Group Sessions)",
+    "PickleAddict Coaching (1-on-1 Sessions)",
+    "Junior Development",
     "Clinics",
-    "Pickle Addict coaching (one-on-one sessions)",
-    "Playmakers Academy (group sessions)",
-    "Junior development",
   ]);
-  const photos = page.getByRole("region", { name: "Coaching photos" });
-  await expect(photos.getByRole("img")).toHaveAttribute(
+  await expect(page.locator(".program-grid .button span")).toHaveText([
+    "Enquire Now",
+    "Enquire Now",
+    "Enquire Now",
+    "Enquire Now",
+  ]);
+  const alignedActions = await page
+    .locator(".program-grid article")
+    .evaluateAll((cards) => {
+      const links = cards.map((card) =>
+        card.querySelector("a").getBoundingClientRect(),
+      );
+      return [
+        Math.abs(links[0].bottom - links[1].bottom),
+        Math.abs(links[2].bottom - links[3].bottom),
+      ];
+    });
+  expect(alignedActions.every((difference) => difference <= 1)).toBe(true);
+  await expect(page.locator(".coaching-photo img")).toHaveCount(1);
+  await expect(page.locator(".coaching-photo img")).toHaveAttribute(
     "src",
     "/images/tejas-1280.webp",
   );
-  await photos
-    .getByRole("button", { name: "Next Coaching photos slide" })
-    .click();
-  await expect(photos.getByRole("img")).toHaveAttribute(
-    "src",
-    "/images/coach-1200.webp",
+  await expect(page.locator(".coaching-photo figcaption")).toHaveText(
+    "Coach Tejas on court.",
   );
-  await expect(photos.getByRole("img")).toHaveJSProperty("complete", true);
+  await expect(page.locator(".coaching-photo figcaption")).toHaveCSS(
+    "color",
+    "rgb(255, 255, 255)",
+  );
+  await expect(
+    page.getByText("PLAYER PROGRESSION", { exact: true }),
+  ).toHaveCount(0);
+  await expect(page.locator(".bottom-cta")).toHaveCount(0);
+  await page.setViewportSize({ width: 390, height: 844 });
+  const columns = await page
+    .locator(".program-grid")
+    .evaluate(
+      (node) => getComputedStyle(node).gridTemplateColumns.split(" ").length,
+    );
+  expect(columns).toBe(2);
+  for (const width of [360, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    const linesFit = await page
+      .locator(".coaching-hero .text-line")
+      .evaluateAll((lines) =>
+        lines.every((line) => {
+          const text = line.firstElementChild;
+          const lineHeight = parseFloat(getComputedStyle(text).lineHeight);
+          return text.getBoundingClientRect().height < lineHeight * 1.25;
+        }),
+      );
+    expect(linesFit).toBe(true);
+  }
+  for (const width of [320, 360, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    const linksFit = await page
+      .locator(".program-grid article")
+      .evaluateAll((cards) =>
+        cards.every((card) => {
+          const link = card.querySelector("a");
+          const label = link.querySelector("span");
+          const cardBox = card.getBoundingClientRect();
+          const linkBox = link.getBoundingClientRect();
+          const labelBox = label.getBoundingClientRect();
+          const lineHeight = parseFloat(getComputedStyle(label).lineHeight);
+          return (
+            linkBox.right <= cardBox.right - 4 &&
+            labelBox.height < lineHeight * 1.25
+          );
+        }),
+      );
+    expect(linksFit).toBe(true);
+    const actionBottoms = await page
+      .locator(".program-grid article a")
+      .evaluateAll((links) =>
+        links.map((link) => link.getBoundingClientRect().bottom),
+      );
+    expect(Math.abs(actionBottoms[0] - actionBottoms[1])).toBeLessThanOrEqual(
+      1,
+    );
+    expect(Math.abs(actionBottoms[2] - actionBottoms[3])).toBeLessThanOrEqual(
+      1,
+    );
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  const intro = await page.locator(".coaching-intro").boundingBox();
+  const heading = await page
+    .locator(".coaching-programs .section-heading")
+    .boundingBox();
+  expect(heading.y - (intro.y + intro.height)).toBeLessThanOrEqual(45);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+  await page.locator(".program-grid").screenshot({
+    path: "test-results/coaching-program-grid-mobile.png",
+  });
+});
+
+test("floating Instagram link appears across the site", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const route of [
+    "/",
+    "/coaching",
+    "/events/photos",
+    "/partners",
+    "/contact",
+  ]) {
+    await visit(page, route);
+    await expect(
+      page.getByRole("link", {
+        name: "Visit Pickle Addict on Instagram (new tab)",
+      }),
+    ).toHaveAttribute("href", "https://www.instagram.com/pickleaddict_/");
+    await expect(page.locator(".floating-instagram svg")).toHaveCount(1);
+    await expect(page.locator(".floating-instagram span")).toHaveCount(0);
+  }
+});
+
+test("event pages have no hero description and mobile galleries show two images per row", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const route of [
+    "/events",
+    "/events/nights",
+    "/events/atp",
+    "/events/photos",
+  ]) {
+    await visit(page, route);
+    await expect(page.locator(".page-hero .page-description")).toHaveCount(0);
+    const grid = page.locator(".gallery-grid").first();
+    if (await grid.count()) {
+      const columns = await grid.evaluate(
+        (node) => getComputedStyle(node).gridTemplateColumns.split(" ").length,
+      );
+      expect(columns).toBe(2);
+    }
+  }
 });
 
 test("draft testimonials are labelled and contact uses the supplied map and Instagram", async ({
@@ -89,6 +229,11 @@ test("draft testimonials are labelled and contact uses the supplied map and Inst
   );
   await visit(page, "/contact");
   await expect(page.getByText("TIME TO PLAY", { exact: true })).toHaveCount(0);
+  await expect(page.getByText("DROP US A LINE", { exact: true })).toHaveCount(
+    0,
+  );
+  await expect(page.locator(".bottom-cta")).toHaveCount(0);
+  await expect(page.locator("footer a[href^='mailto:']")).toHaveCount(0);
   await expect(page.locator(".contact-map")).toHaveAttribute(
     "title",
     "Proplay Sports Arena, Thane on Google Maps",
@@ -97,6 +242,38 @@ test("draft testimonials are labelled and contact uses the supplied map and Inst
     page.getByRole("link", { name: "Open Google Maps" }),
   ).toHaveAttribute("href", "https://maps.app.goo.gl/DgEfWAAdp2ZpbMg88");
   await expect(page.locator("footer").getByText(/Facebook/)).toHaveCount(0);
+});
+
+test("About focuses on four founder stages and Tejas", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await visit(page, "/about");
+  await expect(
+    page.getByRole("navigation", { name: "About navigation" }),
+  ).toHaveCount(0);
+  await expect(page.locator(".founder-journey li h3")).toHaveText([
+    "Player",
+    "Coach",
+    "Community Builder",
+    "Tournament Organizer",
+  ]);
+  await expect(page.getByText("Entrepreneur", { exact: true })).toHaveCount(0);
+  const founderPhoto = page.locator(".founder-photo img");
+  await expect(founderPhoto).toHaveAttribute("src", "/images/coach-1200.webp");
+  await founderPhoto.scrollIntoViewIfNeeded();
+  await expect(founderPhoto).toHaveJSProperty("complete", true);
+  expect(
+    await founderPhoto.evaluate((image) => image.naturalWidth),
+  ).toBeGreaterThan(0);
+  await expect(page.getByText("THE COMMUNITY BEHIND THE NAME")).toHaveCount(0);
+  await expect(page.getByText("THE PEOPLE BEHIND THE GAME")).toHaveCount(0);
+  await expect(page.locator(".bottom-cta")).toHaveCount(0);
+  await page.locator(".founder-profile").screenshot({
+    path: "test-results/about-founder-desktop.png",
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator(".founder-profile").screenshot({
+    path: "test-results/about-founder-mobile.png",
+  });
 });
 
 test("editorial photos have one placement and removed images never appear", async ({
@@ -118,14 +295,6 @@ test("editorial photos have one placement and removed images never appear", asyn
     const images = await page
       .locator("main img")
       .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("src")));
-    if (route === "/coaching") {
-      await page
-        .getByRole("button", { name: "Next Coaching photos slide" })
-        .click();
-      images.push(
-        await page.locator(".coaching-photo img").getAttribute("src"),
-      );
-    }
     for (const source of images) {
       expect(source).not.toMatch(/pickleaddict-night-(03|06)-/);
       const key = source.replace(/-(640|1200|1280|1920)\.webp$/, "");
