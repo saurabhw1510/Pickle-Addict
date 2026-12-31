@@ -53,6 +53,11 @@ test("desktop partner marquee keeps all seven logos and pause control", async ({
       name: "Visit Pickleball Thane on Instagram (new tab)",
     }),
   ).toHaveAttribute("href", "https://www.instagram.com/pickleballthane/");
+  await expect(
+    carousel.getByRole("link", {
+      name: "Visit Playmakers Academy on Instagram (new tab)",
+    }),
+  ).toHaveAttribute("href", "https://www.instagram.com/playmakerspickleball/");
   await carousel
     .getByRole("button", { name: "Pause partner carousel" })
     .click();

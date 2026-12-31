@@ -659,15 +659,17 @@
     mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 96%);
   }
   .after-hours-hero .hero-shade {
-    background:
-      linear-gradient(
-        0deg,
-        #111c16 0%,
-        #111c16f5 38%,
-        #111c1640 68%,
-        transparent 92%
-      ),
-      linear-gradient(90deg, #111c16 2%, transparent 80%);
+    background: linear-gradient(
+      0deg,
+      #111c16 0%,
+      #111c16ed 20%,
+      #111c1659 36%,
+      transparent 53%
+    );
+  }
+  .after-hours-hero .hero-content h1,
+  .after-hours-hero .hero-description {
+    text-shadow: 0 2px 16px #111c16b3;
   }
   .after-hours-hero .hero-content {
     padding-top: 230px;
@@ -931,6 +933,7 @@ header .logo > span {
     gap: 32px;
   }
   .contact-details {
+    grid-template-columns: 1fr;
     gap: 16px;
     margin: 26px 0 16px;
   }

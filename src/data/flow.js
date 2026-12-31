@@ -73,6 +73,7 @@ export const partners = [
   {
     name: "Playmakers Academy",
     background: "#f7f7f7",
+    href: "https://www.instagram.com/playmakerspickleball/",
     image: "/images/partners/playmakers.webp",
     width: 329,
     height: 260,

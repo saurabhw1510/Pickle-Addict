@@ -23,9 +23,17 @@ export default function Contact() {
     },
     {
       icon: MapPin,
-      label: "FIND OUR COURTS",
+      label: "PROPLAY SPORTS ARENA",
       value: brand.address,
       href: brand.mapsUrl,
+      external: true,
+    },
+    {
+      icon: MapPin,
+      label: brand.secondVenue.name.toUpperCase(),
+      value: brand.secondVenue.address,
+      href: brand.secondVenue.mapsUrl,
+      external: true,
     },
   ];
   return (
@@ -56,13 +64,17 @@ export default function Contact() {
             Reach out and we’ll help you find your game.
           </p>
           <div className="contact-details">
-            {details.map(({ icon: Icon, label, value, href }) => (
+            {details.map(({ icon: Icon, label, value, href, external }) => (
               <div key={label}>
                 <Icon size={22} aria-hidden="true" />
                 <div>
                   <span className="eyebrow">{label}</span>
                   {href ? (
-                    <a href={href}>
+                    <a
+                      href={href}
+                      target={external ? "_blank" : undefined}
+                      rel={external ? "noopener noreferrer" : undefined}
+                    >
                       {value}
                       <ArrowUpRight size={14} />
                     </a>
@@ -74,7 +86,7 @@ export default function Contact() {
             ))}
           </div>
           <span className="demo-note">
-            Visit our court location on Google Maps, or reach us by phone and
+            Visit our court locations on Google Maps, or reach us by phone and
             WhatsApp.
           </span>
         </Reveal>

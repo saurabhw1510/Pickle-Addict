@@ -240,6 +240,11 @@ test("draft testimonials are labelled and contact uses the supplied map and Inst
   await expect(
     page.getByRole("link", { name: "Open Google Maps" }),
   ).toHaveAttribute("href", "https://maps.app.goo.gl/DgEfWAAdp2ZpbMg88");
+  await expect(
+    page.locator(".contact-details").getByRole("link", {
+      name: /6th Floor, Pickledeck, High Street Mall/,
+    }),
+  ).toHaveAttribute("href", "https://maps.app.goo.gl/pQ8hQYJ6nouikbLA8");
   await expect(page.locator("footer").getByText(/Facebook/)).toHaveCount(0);
 });
 

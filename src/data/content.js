@@ -21,6 +21,12 @@ export const brand = {
     "Proplay Sports Arena, Tikuji Ni Wadi Road, Manpada, Thane, Maharashtra 400610",
   venue: "Proplay Sports Arena | Thane",
   mapsUrl: "https://maps.app.goo.gl/DgEfWAAdp2ZpbMg88",
+  secondVenue: {
+    name: "Pickledeck, High Street Mall",
+    address:
+      "6th Floor, Pickledeck, High Street Mall, Highland Corporate Center, Junction, Samata Nagar, Kapurbawdi, Majiwada, Thane, Maharashtra 400601",
+    mapsUrl: "https://maps.app.goo.gl/pQ8hQYJ6nouikbLA8",
+  },
   mapEmbedUrl:
     "https://www.google.com/maps?cid=8257039441221757478&output=embed",
   instagram: "https://www.instagram.com/pickleaddict_/",
