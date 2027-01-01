@@ -38,6 +38,17 @@
   font-size: 12px;
   line-height: 1.7;
 }
+.page-loader-countdown {
+  display: block;
+  margin: 0 auto 12px;
+  color: #d5ef6b;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(72px, 18vw, 116px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
 .page-loader-progress {
   width: 150px;
   height: 3px;

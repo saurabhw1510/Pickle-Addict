@@ -3,6 +3,12 @@ import "./PageLoader.css";
 
 // Initial page-load duration. Internal navigation does not replay the intro.
 export const PAGE_LOADER_DURATION = 800;
+export const REVEAL_TEST_DURATION = 3 * 60 * 1000;
+
+function formatRemaining(milliseconds) {
+  const seconds = Math.ceil(milliseconds / 1000);
+  return `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
+}
 
 function Player({ right = false }) {
   return (
@@ -93,30 +99,47 @@ function Player({ right = false }) {
 }
 
 export default function PageLoader({ children }) {
+  const [revealTest] = useState(
+    () => new URLSearchParams(window.location.search).get("reveal") === "1",
+  );
+  const duration = revealTest ? REVEAL_TEST_DURATION : PAGE_LOADER_DURATION;
   const [loading, setLoading] = useState(true);
+  const [remaining, setRemaining] = useState(duration);
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    const deadline = Date.now() + duration;
+    const interval = revealTest
+      ? window.setInterval(() => {
+          setRemaining(Math.max(0, deadline - Date.now()));
+        }, 1000)
+      : null;
     const timer = window.setTimeout(() => {
+      if (interval !== null) window.clearInterval(interval);
       document.body.style.overflow = previousOverflow;
       setLoading(false);
-    }, PAGE_LOADER_DURATION);
+    }, duration);
     return () => {
       window.clearTimeout(timer);
+      if (interval !== null) window.clearInterval(interval);
       document.body.style.overflow = previousOverflow;
     };
-  }, []);
+  }, [duration, revealTest]);
 
   return (
     <>
       {loading && (
         <div
-          className="page-loader"
+          className={`page-loader${revealTest ? " page-loader--reveal" : ""}`}
           role="status"
-          aria-label="Loading Pickle Addict"
-          aria-live="polite"
-          style={{ "--loader-duration": `${PAGE_LOADER_DURATION}ms` }}
+          aria-label={
+            revealTest
+              ? "Pickle Addict site reveal countdown"
+              : "Loading Pickle Addict"
+          }
+          aria-live={revealTest ? "off" : "polite"}
+          style={{ "--loader-duration": `${duration}ms` }}
         >
           <div className="page-loader-content">
             <p className="page-loader-brand">PICKLE ADDICT</p>
@@ -165,10 +188,23 @@ export default function PageLoader({ children }) {
                 <circle cx="-1" cy="3" r="1.1" fill="#45613a" />
               </g>
             </svg>
-            <h2>WARMING UP THE COURT.</h2>
-            <p className="page-loader-caption">
-              Good games. Great company. Almost ready.
-            </p>
+            <h2>
+              {revealTest ? "THE COURT OPENS IN" : "WARMING UP THE COURT."}
+            </h2>
+            {revealTest ? (
+              <>
+                <time className="page-loader-countdown" role="timer">
+                  {formatRemaining(remaining)}
+                </time>
+                <p className="page-loader-caption">
+                  Pickle Addict is almost ready to reveal.
+                </p>
+              </>
+            ) : (
+              <p className="page-loader-caption">
+                Good games. Great company. Almost ready.
+              </p>
+            )}
             <div className="page-loader-progress" aria-hidden="true">
               <span />
             </div>

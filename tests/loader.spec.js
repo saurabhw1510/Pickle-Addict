@@ -68,3 +68,26 @@ test("intro respects reduced motion and is accessible", async ({ page }) => {
   await expect(loader).toHaveCount(0, { timeout: 5000 });
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
+
+test("reveal test link counts down for three minutes before opening the site", async ({
+  page,
+}) => {
+  await pauseClock(page);
+  await page.goto("/?reveal=1");
+  const countdown = page.getByRole("status", {
+    name: "Pickle Addict site reveal countdown",
+  });
+  await expect(countdown).toBeVisible();
+  await expect(countdown.getByRole("timer")).toHaveText("03:00");
+  await expect(page.locator("main").locator("xpath=..")).toHaveAttribute(
+    "inert",
+    "",
+  );
+  await page.clock.runFor(60_000);
+  await expect(countdown.getByRole("timer")).toHaveText("02:00");
+  await page.clock.runFor(119_999);
+  await expect(countdown).toBeVisible();
+  await page.clock.runFor(1);
+  await expect(countdown).toHaveCount(0);
+  await expect(page.locator("[inert]")).toHaveCount(0);
+});
